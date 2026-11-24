@@ -373,7 +373,7 @@ footer{max-width:1240px;margin:0 auto;padding:24px 24px 48px;border-top:1px soli
    Isi URL backend Anda (mis. Netlify Function) agar slot AI terhubung.
    Jangan taruh API key di file ini; simpan di server.
    Format kirim : POST JSON { context, ... }   Format balas : { "text": "..." } */
-const API_BASE = 'http://127.0.0.1:8000/api/v1';
+const API_BASE = 'https://udarakita-api.vercel.app/api/v1';
 const AI_CONFIG = { chatEndpoint: `${API_BASE}/chat`, healthEndpoint: `${API_BASE}/health/recommendations` };
 const DATA_URL = `${API_BASE}/dashboard/cities`;
 const HISTORY_URL = `${API_BASE}/observations/history`;
