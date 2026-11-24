@@ -1,0 +1,1851 @@
+{
+ "generated_at_wib": "2026-11-23 12:00:00",
+ "timezone": "Asia/Jakarta",
+ "forecast_basis": "rata-rata 24 jam (ISPU)",
+ "calibrated_with_stations": [
+  "Malang",
+  "Denpasar"
+ ],
+ "run_id": "20261123_1240",
+ "standard": "ISPU Permen LHK P.14/2020 (PM2.5 rata-rata 24 jam)",
+ "sources": [
+  "Open-Meteo Air Quality (CAMS)",
+  "Open-Meteo Weather (CC BY 4.0)",
+  "NASA FIRMS (VIIRS)"
+ ],
+ "cities": [
+  {
+   "city": "Pekanbaru",
+   "lat": 0.5071,
+   "lon": 101.4478,
+   "now": {
+    "pm25": 4.8,
+    "pm25_24h_mean": 5.4,
+    "ispu": 18,
+    "category": "Baik"
+   },
+   "forecast": [
+    {
+     "horizon_h": 6,
+     "pm25": 6.2,
+     "pm25_low": 5.8,
+     "pm25_high": 6.8,
+     "pm25_24h_mean_est": 6.2,
+     "ispu": 20,
+     "category": "Baik"
+    },
+    {
+     "horizon_h": 12,
+     "pm25": 8.2,
+     "pm25_low": 7.0,
+     "pm25_high": 9.8,
+     "pm25_24h_mean_est": 8.2,
+     "ispu": 26,
+     "category": "Baik"
+    },
+    {
+     "horizon_h": 24,
+     "pm25": 9.4,
+     "pm25_low": 7.0,
+     "pm25_high": 13.2,
+     "pm25_24h_mean_est": 9.4,
+     "ispu": 30,
+     "category": "Baik"
+    }
+   ],
+   "history_24h": [
+    {
+     "time": "2026-11-22 13:00:00",
+     "pm25": 3.7
+    },
+    {
+     "time": "2026-11-22 14:00:00",
+     "pm25": 4.1
+    },
+    {
+     "time": "2026-11-22 15:00:00",
+     "pm25": 4.3
+    },
+    {
+     "time": "2026-11-22 16:00:00",
+     "pm25": 4.1
+    },
+    {
+     "time": "2026-11-22 17:00:00",
+     "pm25": 4.3
+    },
+    {
+     "time": "2026-11-22 18:00:00",
+     "pm25": 5.4
+    },
+    {
+     "time": "2026-11-22 19:00:00",
+     "pm25": 8.0
+    },
+    {
+     "time": "2026-11-22 20:00:00",
+     "pm25": 10.0
+    },
+    {
+     "time": "2026-11-22 21:00:00",
+     "pm25": 10.4
+    },
+    {
+     "time": "2026-11-22 22:00:00",
+     "pm25": 8.9
+    },
+    {
+     "time": "2026-11-22 23:00:00",
+     "pm25": 6.3
+    },
+    {
+     "time": "2026-11-23 00:00:00",
+     "pm25": 5.7
+    },
+    {
+     "time": "2026-11-23 01:00:00",
+     "pm25": 5.0
+    },
+    {
+     "time": "2026-11-23 02:00:00",
+     "pm25": 4.8
+    },
+    {
+     "time": "2026-11-23 03:00:00",
+     "pm25": 4.8
+    },
+    {
+     "time": "2026-11-23 04:00:00",
+     "pm25": 4.5
+    },
+    {
+     "time": "2026-11-23 05:00:00",
+     "pm25": 4.5
+    },
+    {
+     "time": "2026-11-23 06:00:00",
+     "pm25": 4.7
+    },
+    {
+     "time": "2026-11-23 07:00:00",
+     "pm25": 5.1
+    },
+    {
+     "time": "2026-11-23 08:00:00",
+     "pm25": 4.7
+    },
+    {
+     "time": "2026-11-23 09:00:00",
+     "pm25": 4.4
+    },
+    {
+     "time": "2026-11-23 10:00:00",
+     "pm25": 3.8
+    },
+    {
+     "time": "2026-11-23 11:00:00",
+     "pm25": 4.1
+    },
+    {
+     "time": "2026-11-23 12:00:00",
+     "pm25": 4.8
+    }
+   ],
+   "early_warning": {
+    "active": false,
+    "level": "Baik",
+    "advice": "Kualitas udara baik. Aktivitas luar ruang aman."
+   },
+   "data_quality": {
+    "needs_verification": false,
+    "bias_factor": 1.0,
+    "flags": [
+     "Belum ada observasi stasiun untuk kota ini (kalibrasi/koreksi tidak aktif) → nilai murni model CAMS."
+    ]
+   },
+   "drivers_24h": [
+    {
+     "faktor": "Udara beberapa jam terakhir kurang bersih",
+     "arah": "memperburuk",
+     "kontribusi_persen": 36.9,
+     "bobot": 0.5
+    },
+    {
+     "faktor": "Udara kering membantu partikel tersebar",
+     "arah": "memperbaik",
+     "kontribusi_persen": -10.9,
+     "bobot": 0.19
+    },
+    {
+     "faktor": "Tren PM2.5 sedang naik",
+     "arah": "memperburuk",
+     "kontribusi_persen": 8.6,
+     "bobot": 0.13
+    },
+    {
+     "faktor": "Angin lemah, polutan mudah menumpuk",
+     "arah": "memperburuk",
+     "kontribusi_persen": 6.9,
+     "bobot": 0.11
+    },
+    {
+     "faktor": "Hujan membersihkan udara",
+     "arah": "memperbaik",
+     "kontribusi_persen": -4.4,
+     "bobot": 0.07
+    }
+   ]
+  },
+  {
+   "city": "Jakarta",
+   "lat": -6.2088,
+   "lon": 106.8456,
+   "now": {
+    "pm25": 46.8,
+    "pm25_24h_mean": 75.9,
+    "ispu": 122,
+    "category": "Tidak Sehat"
+   },
+   "forecast": [
+    {
+     "horizon_h": 6,
+     "pm25": 78.4,
+     "pm25_low": 73.5,
+     "pm25_high": 84.4,
+     "pm25_24h_mean_est": 78.4,
+     "ispu": 124,
+     "category": "Tidak Sehat"
+    },
+    {
+     "horizon_h": 12,
+     "pm25": 79.9,
+     "pm25_low": 69.4,
+     "pm25_high": 94.0,
+     "pm25_24h_mean_est": 79.9,
+     "ispu": 126,
+     "category": "Tidak Sehat"
+    },
+    {
+     "horizon_h": 24,
+     "pm25": 76.3,
+     "pm25_low": 58.6,
+     "pm25_high": 105.2,
+     "pm25_24h_mean_est": 76.3,
+     "ispu": 122,
+     "category": "Tidak Sehat"
+    }
+   ],
+   "history_24h": [
+    {
+     "time": "2026-11-22 13:00:00",
+     "pm25": 38.5
+    },
+    {
+     "time": "2026-11-22 14:00:00",
+     "pm25": 39.1
+    },
+    {
+     "time": "2026-11-22 15:00:00",
+     "pm25": 38.6
+    },
+    {
+     "time": "2026-11-22 16:00:00",
+     "pm25": 40.2
+    },
+    {
+     "time": "2026-11-22 17:00:00",
+     "pm25": 56.3
+    },
+    {
+     "time": "2026-11-22 18:00:00",
+     "pm25": 70.1
+    },
+    {
+     "time": "2026-11-22 19:00:00",
+     "pm25": 87.8
+    },
+    {
+     "time": "2026-11-22 20:00:00",
+     "pm25": 100.4
+    },
+    {
+     "time": "2026-11-22 21:00:00",
+     "pm25": 106.6
+    },
+    {
+     "time": "2026-11-22 22:00:00",
+     "pm25": 119.0
+    },
+    {
+     "time": "2026-11-22 23:00:00",
+     "pm25": 127.1
+    },
+    {
+     "time": "2026-11-23 00:00:00",
+     "pm25": 129.0
+    },
+    {
+     "time": "2026-11-23 01:00:00",
+     "pm25": 116.2
+    },
+    {
+     "time": "2026-11-23 02:00:00",
+     "pm25": 102.0
+    },
+    {
+     "time": "2026-11-23 03:00:00",
+     "pm25": 78.0
+    },
+    {
+     "time": "2026-11-23 04:00:00",
+     "pm25": 65.7
+    },
+    {
+     "time": "2026-11-23 05:00:00",
+     "pm25": 73.8
+    },
+    {
+     "time": "2026-11-23 06:00:00",
+     "pm25": 79.6
+    },
+    {
+     "time": "2026-11-23 07:00:00",
+     "pm25": 75.7
+    },
+    {
+     "time": "2026-11-23 08:00:00",
+     "pm25": 65.2
+    },
+    {
+     "time": "2026-11-23 09:00:00",
+     "pm25": 59.8
+    },
+    {
+     "time": "2026-11-23 10:00:00",
+     "pm25": 58.1
+    },
+    {
+     "time": "2026-11-23 11:00:00",
+     "pm25": 48.7
+    },
+    {
+     "time": "2026-11-23 12:00:00",
+     "pm25": 46.8
+    }
+   ],
+   "early_warning": {
+    "active": true,
+    "level": "Tidak Sehat",
+    "advice": "Anak-anak, lansia, dan penderita gangguan pernapasan sebaiknya menghindari aktivitas di luar ruang. Gunakan masker."
+   },
+   "data_quality": {
+    "needs_verification": false,
+    "bias_factor": 1.0,
+    "flags": []
+   },
+   "drivers_24h": [
+    {
+     "faktor": "Udara beberapa jam terakhir cukup bersih",
+     "arah": "memperbaik",
+     "kontribusi_persen": -19.6,
+     "bobot": 0.39
+    },
+    {
+     "faktor": "Angin lemah, polutan mudah menumpuk",
+     "arah": "memperburuk",
+     "kontribusi_persen": 11.8,
+     "bobot": 0.2
+    },
+    {
+     "faktor": "Karakter kota ini cenderung lebih berpolusi",
+     "arah": "memperburuk",
+     "kontribusi_persen": 9.4,
+     "bobot": 0.16
+    },
+    {
+     "faktor": "Baru saja/sedang dalam episode asap pekat",
+     "arah": "memperburuk",
+     "kontribusi_persen": 7.9,
+     "bobot": 0.14
+    },
+    {
+     "faktor": "Hujan membersihkan udara",
+     "arah": "memperbaik",
+     "kontribusi_persen": -6.3,
+     "bobot": 0.12
+    }
+   ]
+  },
+  {
+   "city": "Bandung",
+   "lat": -6.9175,
+   "lon": 107.6191,
+   "now": {
+    "pm25": 24.4,
+    "pm25_24h_mean": 61.8,
+    "ispu": 107,
+    "category": "Tidak Sehat"
+   },
+   "forecast": [
+    {
+     "horizon_h": 6,
+     "pm25": 62.1,
+     "pm25_low": 58.3,
+     "pm25_high": 66.9,
+     "pm25_24h_mean_est": 62.1,
+     "ispu": 107,
+     "category": "Tidak Sehat"
+    },
+    {
+     "horizon_h": 12,
+     "pm25": 63.9,
+     "pm25_low": 55.5,
+     "pm25_high": 75.2,
+     "pm25_24h_mean_est": 63.9,
+     "ispu": 109,
+     "category": "Tidak Sehat"
+    },
+    {
+     "horizon_h": 24,
+     "pm25": 68.2,
+     "pm25_low": 52.4,
+     "pm25_high": 94.1,
+     "pm25_24h_mean_est": 68.2,
+     "ispu": 113,
+     "category": "Tidak Sehat"
+    }
+   ],
+   "history_24h": [
+    {
+     "time": "2026-11-22 13:00:00",
+     "pm25": 25.0
+    },
+    {
+     "time": "2026-11-22 14:00:00",
+     "pm25": 29.9
+    },
+    {
+     "time": "2026-11-22 15:00:00",
+     "pm25": 37.8
+    },
+    {
+     "time": "2026-11-22 16:00:00",
+     "pm25": 38.9
+    },
+    {
+     "time": "2026-11-22 17:00:00",
+     "pm25": 49.9
+    },
+    {
+     "time": "2026-11-22 18:00:00",
+     "pm25": 61.5
+    },
+    {
+     "time": "2026-11-22 19:00:00",
+     "pm25": 56.3
+    },
+    {
+     "time": "2026-11-22 20:00:00",
+     "pm25": 72.9
+    },
+    {
+     "time": "2026-11-22 21:00:00",
+     "pm25": 87.5
+    },
+    {
+     "time": "2026-11-22 22:00:00",
+     "pm25": 95.2
+    },
+    {
+     "time": "2026-11-22 23:00:00",
+     "pm25": 99.0
+    },
+    {
+     "time": "2026-11-23 00:00:00",
+     "pm25": 99.0
+    },
+    {
+     "time": "2026-11-23 01:00:00",
+     "pm25": 98.5
+    },
+    {
+     "time": "2026-11-23 02:00:00",
+     "pm25": 99.4
+    },
+    {
+     "time": "2026-11-23 03:00:00",
+     "pm25": 103.1
+    },
+    {
+     "time": "2026-11-23 04:00:00",
+     "pm25": 99.4
+    },
+    {
+     "time": "2026-11-23 05:00:00",
+     "pm25": 58.3
+    },
+    {
+     "time": "2026-11-23 06:00:00",
+     "pm25": 61.0
+    },
+    {
+     "time": "2026-11-23 07:00:00",
+     "pm25": 58.7
+    },
+    {
+     "time": "2026-11-23 08:00:00",
+     "pm25": 45.6
+    },
+    {
+     "time": "2026-11-23 09:00:00",
+     "pm25": 28.5
+    },
+    {
+     "time": "2026-11-23 10:00:00",
+     "pm25": 27.6
+    },
+    {
+     "time": "2026-11-23 11:00:00",
+     "pm25": 25.8
+    },
+    {
+     "time": "2026-11-23 12:00:00",
+     "pm25": 24.4
+    }
+   ],
+   "early_warning": {
+    "active": true,
+    "level": "Tidak Sehat",
+    "advice": "Anak-anak, lansia, dan penderita gangguan pernapasan sebaiknya menghindari aktivitas di luar ruang. Gunakan masker."
+   },
+   "data_quality": {
+    "needs_verification": false,
+    "bias_factor": 1.0,
+    "flags": []
+   },
+   "drivers_24h": [
+    {
+     "faktor": "Angin lemah, polutan mudah menumpuk",
+     "arah": "memperburuk",
+     "kontribusi_persen": 13.9,
+     "bobot": 0.27
+    },
+    {
+     "faktor": "Udara beberapa jam terakhir cukup bersih",
+     "arah": "memperbaik",
+     "kontribusi_persen": -10.8,
+     "bobot": 0.24
+    },
+    {
+     "faktor": "Baru saja/sedang dalam episode asap pekat",
+     "arah": "memperburuk",
+     "kontribusi_persen": 9.0,
+     "bobot": 0.18
+    },
+    {
+     "faktor": "Karakter kota ini cenderung lebih berpolusi",
+     "arah": "memperburuk",
+     "kontribusi_persen": 7.9,
+     "bobot": 0.16
+    },
+    {
+     "faktor": "Hujan membersihkan udara",
+     "arah": "memperbaik",
+     "kontribusi_persen": -7.3,
+     "bobot": 0.16
+    }
+   ]
+  },
+  {
+   "city": "Semarang",
+   "lat": -6.9667,
+   "lon": 110.4167,
+   "now": {
+    "pm25": 40.6,
+    "pm25_24h_mean": 32.2,
+    "ispu": 71,
+    "category": "Sedang"
+   },
+   "forecast": [
+    {
+     "horizon_h": 6,
+     "pm25": 33.0,
+     "pm25_low": 30.9,
+     "pm25_high": 35.5,
+     "pm25_24h_mean_est": 33.0,
+     "ispu": 72,
+     "category": "Sedang"
+    },
+    {
+     "horizon_h": 12,
+     "pm25": 33.9,
+     "pm25_low": 29.4,
+     "pm25_high": 40.0,
+     "pm25_24h_mean_est": 33.9,
+     "ispu": 73,
+     "category": "Sedang"
+    },
+    {
+     "horizon_h": 24,
+     "pm25": 32.9,
+     "pm25_low": 25.1,
+     "pm25_high": 45.5,
+     "pm25_24h_mean_est": 32.9,
+     "ispu": 72,
+     "category": "Sedang"
+    }
+   ],
+   "history_24h": [
+    {
+     "time": "2026-11-22 13:00:00",
+     "pm25": 40.3
+    },
+    {
+     "time": "2026-11-22 14:00:00",
+     "pm25": 45.2
+    },
+    {
+     "time": "2026-11-22 15:00:00",
+     "pm25": 44.8
+    },
+    {
+     "time": "2026-11-22 16:00:00",
+     "pm25": 39.0
+    },
+    {
+     "time": "2026-11-22 17:00:00",
+     "pm25": 34.8
+    },
+    {
+     "time": "2026-11-22 18:00:00",
+     "pm25": 34.0
+    },
+    {
+     "time": "2026-11-22 19:00:00",
+     "pm25": 26.0
+    },
+    {
+     "time": "2026-11-22 20:00:00",
+     "pm25": 25.6
+    },
+    {
+     "time": "2026-11-22 21:00:00",
+     "pm25": 22.8
+    },
+    {
+     "time": "2026-11-22 22:00:00",
+     "pm25": 22.4
+    },
+    {
+     "time": "2026-11-22 23:00:00",
+     "pm25": 22.9
+    },
+    {
+     "time": "2026-11-23 00:00:00",
+     "pm25": 24.6
+    },
+    {
+     "time": "2026-11-23 01:00:00",
+     "pm25": 26.5
+    },
+    {
+     "time": "2026-11-23 02:00:00",
+     "pm25": 26.7
+    },
+    {
+     "time": "2026-11-23 03:00:00",
+     "pm25": 28.1
+    },
+    {
+     "time": "2026-11-23 04:00:00",
+     "pm25": 29.4
+    },
+    {
+     "time": "2026-11-23 05:00:00",
+     "pm25": 31.2
+    },
+    {
+     "time": "2026-11-23 06:00:00",
+     "pm25": 31.8
+    },
+    {
+     "time": "2026-11-23 07:00:00",
+     "pm25": 31.8
+    },
+    {
+     "time": "2026-11-23 08:00:00",
+     "pm25": 33.9
+    },
+    {
+     "time": "2026-11-23 09:00:00",
+     "pm25": 35.0
+    },
+    {
+     "time": "2026-11-23 10:00:00",
+     "pm25": 37.7
+    },
+    {
+     "time": "2026-11-23 11:00:00",
+     "pm25": 38.8
+    },
+    {
+     "time": "2026-11-23 12:00:00",
+     "pm25": 40.6
+    }
+   ],
+   "early_warning": {
+    "active": false,
+    "level": "Sedang",
+    "advice": "Kelompok sangat sensitif sebaiknya mengurangi aktivitas berat di luar ruang."
+   },
+   "data_quality": {
+    "needs_verification": false,
+    "bias_factor": 1.0,
+    "flags": []
+   },
+   "drivers_24h": [
+    {
+     "faktor": "Udara beberapa jam terakhir cukup bersih",
+     "arah": "memperbaik",
+     "kontribusi_persen": -5.3,
+     "bobot": 0.32
+    },
+    {
+     "faktor": "Kadar polutan lain sedang tinggi",
+     "arah": "memperburuk",
+     "kontribusi_persen": 4.0,
+     "bobot": 0.23
+    },
+    {
+     "faktor": "Karakter kota ini cenderung lebih berpolusi",
+     "arah": "memperburuk",
+     "kontribusi_persen": 4.0,
+     "bobot": 0.23
+    },
+    {
+     "faktor": "Tidak ada episode asap pekat belakangan ini",
+     "arah": "memperbaik",
+     "kontribusi_persen": -2.0,
+     "bobot": 0.12
+    },
+    {
+     "faktor": "Tren PM2.5 sedang naik",
+     "arah": "memperburuk",
+     "kontribusi_persen": 1.9,
+     "bobot": 0.11
+    }
+   ]
+  },
+  {
+   "city": "Malang",
+   "lat": -7.9666,
+   "lon": 112.6326,
+   "now": {
+    "pm25": 25.7,
+    "pm25_24h_mean": 17.5,
+    "ispu": 52,
+    "category": "Sedang"
+   },
+   "forecast": [
+    {
+     "horizon_h": 6,
+     "pm25": 19.3,
+     "pm25_low": 18.1,
+     "pm25_high": 20.9,
+     "pm25_24h_mean_est": 19.3,
+     "ispu": 55,
+     "category": "Sedang"
+    },
+    {
+     "horizon_h": 12,
+     "pm25": 20.8,
+     "pm25_low": 18.0,
+     "pm25_high": 24.5,
+     "pm25_24h_mean_est": 20.8,
+     "ispu": 57,
+     "category": "Sedang"
+    },
+    {
+     "horizon_h": 24,
+     "pm25": 22.1,
+     "pm25_low": 16.9,
+     "pm25_high": 30.8,
+     "pm25_24h_mean_est": 22.1,
+     "ispu": 58,
+     "category": "Sedang"
+    }
+   ],
+   "history_24h": [
+    {
+     "time": "2026-11-22 13:00:00",
+     "pm25": 15.9
+    },
+    {
+     "time": "2026-11-22 14:00:00",
+     "pm25": 23.9
+    },
+    {
+     "time": "2026-11-22 15:00:00",
+     "pm25": 25.1
+    },
+    {
+     "time": "2026-11-22 16:00:00",
+     "pm25": 22.0
+    },
+    {
+     "time": "2026-11-22 17:00:00",
+     "pm25": 24.4
+    },
+    {
+     "time": "2026-11-22 18:00:00",
+     "pm25": 23.1
+    },
+    {
+     "time": "2026-11-22 19:00:00",
+     "pm25": 16.6
+    },
+    {
+     "time": "2026-11-22 20:00:00",
+     "pm25": 17.3
+    },
+    {
+     "time": "2026-11-22 21:00:00",
+     "pm25": 16.9
+    },
+    {
+     "time": "2026-11-22 22:00:00",
+     "pm25": 13.1
+    },
+    {
+     "time": "2026-11-22 23:00:00",
+     "pm25": 10.0
+    },
+    {
+     "time": "2026-11-23 00:00:00",
+     "pm25": 8.7
+    },
+    {
+     "time": "2026-11-23 01:00:00",
+     "pm25": 7.2
+    },
+    {
+     "time": "2026-11-23 02:00:00",
+     "pm25": 8.2
+    },
+    {
+     "time": "2026-11-23 03:00:00",
+     "pm25": 9.3
+    },
+    {
+     "time": "2026-11-23 04:00:00",
+     "pm25": 9.5
+    },
+    {
+     "time": "2026-11-23 05:00:00",
+     "pm25": 16.7
+    },
+    {
+     "time": "2026-11-23 06:00:00",
+     "pm25": 21.4
+    },
+    {
+     "time": "2026-11-23 07:00:00",
+     "pm25": 23.5
+    },
+    {
+     "time": "2026-11-23 08:00:00",
+     "pm25": 20.0
+    },
+    {
+     "time": "2026-11-23 09:00:00",
+     "pm25": 20.7
+    },
+    {
+     "time": "2026-11-23 10:00:00",
+     "pm25": 19.5
+    },
+    {
+     "time": "2026-11-23 11:00:00",
+     "pm25": 20.9
+    },
+    {
+     "time": "2026-11-23 12:00:00",
+     "pm25": 25.7
+    }
+   ],
+   "early_warning": {
+    "active": false,
+    "level": "Sedang",
+    "advice": "Kelompok sangat sensitif sebaiknya mengurangi aktivitas berat di luar ruang."
+   },
+   "data_quality": {
+    "needs_verification": false,
+    "bias_factor": 0.91,
+    "flags": [
+     "Dikoreksi dengan observasi stasiun (×0.9)."
+    ]
+   },
+   "drivers_24h": [
+    {
+     "faktor": "Tren PM2.5 sedang naik",
+     "arah": "memperburuk",
+     "kontribusi_persen": 11.8,
+     "bobot": 0.43
+    },
+    {
+     "faktor": "Angin lemah, polutan mudah menumpuk",
+     "arah": "memperburuk",
+     "kontribusi_persen": 5.2,
+     "bobot": 0.2
+    },
+    {
+     "faktor": "Kadar polutan lain sedang tinggi",
+     "arah": "memperburuk",
+     "kontribusi_persen": 4.4,
+     "bobot": 0.17
+    },
+    {
+     "faktor": "Udara beberapa jam terakhir kurang bersih",
+     "arah": "memperburuk",
+     "kontribusi_persen": 3.2,
+     "bobot": 0.12
+    },
+    {
+     "faktor": "Tidak ada episode asap pekat belakangan ini",
+     "arah": "memperbaik",
+     "kontribusi_persen": -2.0,
+     "bobot": 0.08
+    }
+   ]
+  },
+  {
+   "city": "Pontianak",
+   "lat": -0.0263,
+   "lon": 109.3425,
+   "now": {
+    "pm25": 7.8,
+    "pm25_24h_mean": 15.8,
+    "ispu": 50,
+    "category": "Sedang"
+   },
+   "forecast": [
+    {
+     "horizon_h": 6,
+     "pm25": 15.3,
+     "pm25_low": 14.3,
+     "pm25_high": 16.5,
+     "pm25_24h_mean_est": 15.3,
+     "ispu": 49,
+     "category": "Baik"
+    },
+    {
+     "horizon_h": 12,
+     "pm25": 16.1,
+     "pm25_low": 13.9,
+     "pm25_high": 19.1,
+     "pm25_24h_mean_est": 16.1,
+     "ispu": 51,
+     "category": "Sedang"
+    },
+    {
+     "horizon_h": 24,
+     "pm25": 15.7,
+     "pm25_low": 11.9,
+     "pm25_high": 22.0,
+     "pm25_24h_mean_est": 15.7,
+     "ispu": 50,
+     "category": "Sedang"
+    }
+   ],
+   "history_24h": [
+    {
+     "time": "2026-11-22 13:00:00",
+     "pm25": 9.8
+    },
+    {
+     "time": "2026-11-22 14:00:00",
+     "pm25": 9.9
+    },
+    {
+     "time": "2026-11-22 15:00:00",
+     "pm25": 9.7
+    },
+    {
+     "time": "2026-11-22 16:00:00",
+     "pm25": 9.3
+    },
+    {
+     "time": "2026-11-22 17:00:00",
+     "pm25": 10.4
+    },
+    {
+     "time": "2026-11-22 18:00:00",
+     "pm25": 14.0
+    },
+    {
+     "time": "2026-11-22 19:00:00",
+     "pm25": 26.2
+    },
+    {
+     "time": "2026-11-22 20:00:00",
+     "pm25": 26.5
+    },
+    {
+     "time": "2026-11-22 21:00:00",
+     "pm25": 29.5
+    },
+    {
+     "time": "2026-11-22 22:00:00",
+     "pm25": 28.7
+    },
+    {
+     "time": "2026-11-22 23:00:00",
+     "pm25": 26.1
+    },
+    {
+     "time": "2026-11-23 00:00:00",
+     "pm25": 20.4
+    },
+    {
+     "time": "2026-11-23 01:00:00",
+     "pm25": 19.0
+    },
+    {
+     "time": "2026-11-23 02:00:00",
+     "pm25": 16.4
+    },
+    {
+     "time": "2026-11-23 03:00:00",
+     "pm25": 14.3
+    },
+    {
+     "time": "2026-11-23 04:00:00",
+     "pm25": 14.7
+    },
+    {
+     "time": "2026-11-23 05:00:00",
+     "pm25": 16.4
+    },
+    {
+     "time": "2026-11-23 06:00:00",
+     "pm25": 18.2
+    },
+    {
+     "time": "2026-11-23 07:00:00",
+     "pm25": 12.7
+    },
+    {
+     "time": "2026-11-23 08:00:00",
+     "pm25": 11.1
+    },
+    {
+     "time": "2026-11-23 09:00:00",
+     "pm25": 10.5
+    },
+    {
+     "time": "2026-11-23 10:00:00",
+     "pm25": 9.3
+    },
+    {
+     "time": "2026-11-23 11:00:00",
+     "pm25": 8.6
+    },
+    {
+     "time": "2026-11-23 12:00:00",
+     "pm25": 7.8
+    }
+   ],
+   "early_warning": {
+    "active": false,
+    "level": "Sedang",
+    "advice": "Kelompok sangat sensitif sebaiknya mengurangi aktivitas berat di luar ruang."
+   },
+   "data_quality": {
+    "needs_verification": true,
+    "bias_factor": 1.0,
+    "flags": [
+     "PM2.5 CAMS turun drastis (maks 30 hari 227 → rata-rata 24 jam kini 16 µg/m³) setelah episode asap pekat. Verifikasi dengan stasiun ISPU resmi KLH sebelum menyimpulkan kualitas udara 'Baik'.",
+     "Belum ada observasi stasiun untuk kota ini (kalibrasi/koreksi tidak aktif) → nilai murni model CAMS."
+    ]
+   },
+   "drivers_24h": [
+    {
+     "faktor": "Udara kering membantu partikel tersebar",
+     "arah": "memperbaik",
+     "kontribusi_persen": -9.4,
+     "bobot": 0.29
+    },
+    {
+     "faktor": "Tren PM2.5 sedang turun",
+     "arah": "memperbaik",
+     "kontribusi_persen": -6.8,
+     "bobot": 0.21
+    },
+    {
+     "faktor": "Baru saja/sedang dalam episode asap pekat",
+     "arah": "memperburuk",
+     "kontribusi_persen": 6.1,
+     "bobot": 0.18
+    },
+    {
+     "faktor": "Angin lemah, polutan mudah menumpuk",
+     "arah": "memperburuk",
+     "kontribusi_persen": 5.8,
+     "bobot": 0.17
+    },
+    {
+     "faktor": "Hujan membersihkan udara",
+     "arah": "memperbaik",
+     "kontribusi_persen": -5.0,
+     "bobot": 0.15
+    }
+   ]
+  },
+  {
+   "city": "Palangkaraya",
+   "lat": -2.2161,
+   "lon": 113.9135,
+   "now": {
+    "pm25": 6.5,
+    "pm25_24h_mean": 8.0,
+    "ispu": 26,
+    "category": "Baik"
+   },
+   "forecast": [
+    {
+     "horizon_h": 6,
+     "pm25": 6.3,
+     "pm25_low": 5.9,
+     "pm25_high": 6.9,
+     "pm25_24h_mean_est": 6.3,
+     "ispu": 20,
+     "category": "Baik"
+    },
+    {
+     "horizon_h": 12,
+     "pm25": 6.8,
+     "pm25_low": 5.8,
+     "pm25_high": 8.2,
+     "pm25_24h_mean_est": 6.8,
+     "ispu": 22,
+     "category": "Baik"
+    },
+    {
+     "horizon_h": 24,
+     "pm25": 8.0,
+     "pm25_low": 6.0,
+     "pm25_high": 11.4,
+     "pm25_24h_mean_est": 8.0,
+     "ispu": 26,
+     "category": "Baik"
+    }
+   ],
+   "history_24h": [
+    {
+     "time": "2026-11-22 13:00:00",
+     "pm25": 15.9
+    },
+    {
+     "time": "2026-11-22 14:00:00",
+     "pm25": 16.0
+    },
+    {
+     "time": "2026-11-22 15:00:00",
+     "pm25": 15.1
+    },
+    {
+     "time": "2026-11-22 16:00:00",
+     "pm25": 12.9
+    },
+    {
+     "time": "2026-11-22 17:00:00",
+     "pm25": 11.1
+    },
+    {
+     "time": "2026-11-22 18:00:00",
+     "pm25": 11.3
+    },
+    {
+     "time": "2026-11-22 19:00:00",
+     "pm25": 11.5
+    },
+    {
+     "time": "2026-11-22 20:00:00",
+     "pm25": 9.7
+    },
+    {
+     "time": "2026-11-22 21:00:00",
+     "pm25": 7.9
+    },
+    {
+     "time": "2026-11-22 22:00:00",
+     "pm25": 5.4
+    },
+    {
+     "time": "2026-11-22 23:00:00",
+     "pm25": 5.7
+    },
+    {
+     "time": "2026-11-23 00:00:00",
+     "pm25": 4.8
+    },
+    {
+     "time": "2026-11-23 01:00:00",
+     "pm25": 4.6
+    },
+    {
+     "time": "2026-11-23 02:00:00",
+     "pm25": 4.6
+    },
+    {
+     "time": "2026-11-23 03:00:00",
+     "pm25": 4.6
+    },
+    {
+     "time": "2026-11-23 04:00:00",
+     "pm25": 4.5
+    },
+    {
+     "time": "2026-11-23 05:00:00",
+     "pm25": 4.5
+    },
+    {
+     "time": "2026-11-23 06:00:00",
+     "pm25": 4.5
+    },
+    {
+     "time": "2026-11-23 07:00:00",
+     "pm25": 4.6
+    },
+    {
+     "time": "2026-11-23 08:00:00",
+     "pm25": 5.3
+    },
+    {
+     "time": "2026-11-23 09:00:00",
+     "pm25": 6.1
+    },
+    {
+     "time": "2026-11-23 10:00:00",
+     "pm25": 6.9
+    },
+    {
+     "time": "2026-11-23 11:00:00",
+     "pm25": 6.9
+    },
+    {
+     "time": "2026-11-23 12:00:00",
+     "pm25": 6.5
+    }
+   ],
+   "early_warning": {
+    "active": false,
+    "level": "Baik",
+    "advice": "Kualitas udara baik. Aktivitas luar ruang aman."
+   },
+   "data_quality": {
+    "needs_verification": true,
+    "bias_factor": 1.0,
+    "flags": [
+     "PM2.5 CAMS turun drastis (maks 30 hari 3018 → rata-rata 24 jam kini 8 µg/m³) setelah episode asap pekat. Verifikasi dengan stasiun ISPU resmi KLH sebelum menyimpulkan kualitas udara 'Baik'.",
+     "Belum ada observasi stasiun untuk kota ini (kalibrasi/koreksi tidak aktif) → nilai murni model CAMS."
+    ]
+   },
+   "drivers_24h": [
+    {
+     "faktor": "Udara beberapa jam terakhir kurang bersih",
+     "arah": "memperburuk",
+     "kontribusi_persen": 21.5,
+     "bobot": 0.49
+    },
+    {
+     "faktor": "Hujan membersihkan udara",
+     "arah": "memperbaik",
+     "kontribusi_persen": -9.5,
+     "bobot": 0.25
+    },
+    {
+     "faktor": "Karakter kota ini cenderung lebih bersih",
+     "arah": "memperbaik",
+     "kontribusi_persen": -3.6,
+     "bobot": 0.09
+    },
+    {
+     "faktor": "Angin lemah, polutan mudah menumpuk",
+     "arah": "memperburuk",
+     "kontribusi_persen": 3.3,
+     "bobot": 0.08
+    },
+    {
+     "faktor": "Udara kering membantu partikel tersebar",
+     "arah": "memperbaik",
+     "kontribusi_persen": -3.1,
+     "bobot": 0.08
+    }
+   ]
+  },
+  {
+   "city": "Makassar",
+   "lat": -5.1477,
+   "lon": 119.4327,
+   "now": {
+    "pm25": 16.6,
+    "pm25_24h_mean": 48.1,
+    "ispu": 91,
+    "category": "Sedang"
+   },
+   "forecast": [
+    {
+     "horizon_h": 6,
+     "pm25": 48.1,
+     "pm25_low": 45.1,
+     "pm25_high": 51.8,
+     "pm25_24h_mean_est": 48.1,
+     "ispu": 91,
+     "category": "Sedang"
+    },
+    {
+     "horizon_h": 12,
+     "pm25": 44.2,
+     "pm25_low": 38.3,
+     "pm25_high": 52.0,
+     "pm25_24h_mean_est": 44.2,
+     "ispu": 86,
+     "category": "Sedang"
+    },
+    {
+     "horizon_h": 24,
+     "pm25": 40.8,
+     "pm25_low": 31.2,
+     "pm25_high": 56.4,
+     "pm25_24h_mean_est": 40.8,
+     "ispu": 82,
+     "category": "Sedang"
+    }
+   ],
+   "history_24h": [
+    {
+     "time": "2026-11-22 13:00:00",
+     "pm25": 15.6
+    },
+    {
+     "time": "2026-11-22 14:00:00",
+     "pm25": 15.7
+    },
+    {
+     "time": "2026-11-22 15:00:00",
+     "pm25": 14.8
+    },
+    {
+     "time": "2026-11-22 16:00:00",
+     "pm25": 15.3
+    },
+    {
+     "time": "2026-11-22 17:00:00",
+     "pm25": 25.5
+    },
+    {
+     "time": "2026-11-22 18:00:00",
+     "pm25": 34.9
+    },
+    {
+     "time": "2026-11-22 19:00:00",
+     "pm25": 64.0
+    },
+    {
+     "time": "2026-11-22 20:00:00",
+     "pm25": 72.2
+    },
+    {
+     "time": "2026-11-22 21:00:00",
+     "pm25": 77.3
+    },
+    {
+     "time": "2026-11-22 22:00:00",
+     "pm25": 78.7
+    },
+    {
+     "time": "2026-11-22 23:00:00",
+     "pm25": 83.1
+    },
+    {
+     "time": "2026-11-23 00:00:00",
+     "pm25": 81.5
+    },
+    {
+     "time": "2026-11-23 01:00:00",
+     "pm25": 76.1
+    },
+    {
+     "time": "2026-11-23 02:00:00",
+     "pm25": 73.1
+    },
+    {
+     "time": "2026-11-23 03:00:00",
+     "pm25": 74.5
+    },
+    {
+     "time": "2026-11-23 04:00:00",
+     "pm25": 77.8
+    },
+    {
+     "time": "2026-11-23 05:00:00",
+     "pm25": 82.9
+    },
+    {
+     "time": "2026-11-23 06:00:00",
+     "pm25": 66.8
+    },
+    {
+     "time": "2026-11-23 07:00:00",
+     "pm25": 30.5
+    },
+    {
+     "time": "2026-11-23 08:00:00",
+     "pm25": 22.2
+    },
+    {
+     "time": "2026-11-23 09:00:00",
+     "pm25": 19.7
+    },
+    {
+     "time": "2026-11-23 10:00:00",
+     "pm25": 18.2
+    },
+    {
+     "time": "2026-11-23 11:00:00",
+     "pm25": 17.5
+    },
+    {
+     "time": "2026-11-23 12:00:00",
+     "pm25": 16.6
+    }
+   ],
+   "early_warning": {
+    "active": false,
+    "level": "Sedang",
+    "advice": "Kelompok sangat sensitif sebaiknya mengurangi aktivitas berat di luar ruang."
+   },
+   "data_quality": {
+    "needs_verification": false,
+    "bias_factor": 1.0,
+    "flags": []
+   },
+   "drivers_24h": [
+    {
+     "faktor": "Udara beberapa jam terakhir cukup bersih",
+     "arah": "memperbaik",
+     "kontribusi_persen": -17.9,
+     "bobot": 0.5
+    },
+    {
+     "faktor": "Tren PM2.5 sedang turun",
+     "arah": "memperbaik",
+     "kontribusi_persen": -9.8,
+     "bobot": 0.26
+    },
+    {
+     "faktor": "Angin lemah, polutan mudah menumpuk",
+     "arah": "memperburuk",
+     "kontribusi_persen": 4.3,
+     "bobot": 0.11
+    },
+    {
+     "faktor": "Udara lembap, partikel mudah bertahan",
+     "arah": "memperburuk",
+     "kontribusi_persen": 2.9,
+     "bobot": 0.07
+    },
+    {
+     "faktor": "Karakter kota ini cenderung lebih berpolusi",
+     "arah": "memperburuk",
+     "kontribusi_persen": 2.0,
+     "bobot": 0.05
+    }
+   ]
+  },
+  {
+   "city": "Denpasar",
+   "lat": -8.6705,
+   "lon": 115.2126,
+   "now": {
+    "pm25": 5.0,
+    "pm25_24h_mean": 5.1,
+    "ispu": 16,
+    "category": "Baik"
+   },
+   "forecast": [
+    {
+     "horizon_h": 6,
+     "pm25": 5.9,
+     "pm25_low": 5.5,
+     "pm25_high": 6.4,
+     "pm25_24h_mean_est": 5.9,
+     "ispu": 19,
+     "category": "Baik"
+    },
+    {
+     "horizon_h": 12,
+     "pm25": 7.3,
+     "pm25_low": 6.2,
+     "pm25_high": 8.7,
+     "pm25_24h_mean_est": 7.3,
+     "ispu": 23,
+     "category": "Baik"
+    },
+    {
+     "horizon_h": 24,
+     "pm25": 8.9,
+     "pm25_low": 6.6,
+     "pm25_high": 12.7,
+     "pm25_24h_mean_est": 8.9,
+     "ispu": 29,
+     "category": "Baik"
+    }
+   ],
+   "history_24h": [
+    {
+     "time": "2026-11-22 13:00:00",
+     "pm25": 2.1
+    },
+    {
+     "time": "2026-11-22 14:00:00",
+     "pm25": 1.9
+    },
+    {
+     "time": "2026-11-22 15:00:00",
+     "pm25": 2.5
+    },
+    {
+     "time": "2026-11-22 16:00:00",
+     "pm25": 4.2
+    },
+    {
+     "time": "2026-11-22 17:00:00",
+     "pm25": 6.7
+    },
+    {
+     "time": "2026-11-22 18:00:00",
+     "pm25": 6.8
+    },
+    {
+     "time": "2026-11-22 19:00:00",
+     "pm25": 7.8
+    },
+    {
+     "time": "2026-11-22 20:00:00",
+     "pm25": 6.6
+    },
+    {
+     "time": "2026-11-22 21:00:00",
+     "pm25": 4.5
+    },
+    {
+     "time": "2026-11-22 22:00:00",
+     "pm25": 3.3
+    },
+    {
+     "time": "2026-11-22 23:00:00",
+     "pm25": 2.5
+    },
+    {
+     "time": "2026-11-23 00:00:00",
+     "pm25": 2.5
+    },
+    {
+     "time": "2026-11-23 01:00:00",
+     "pm25": 2.9
+    },
+    {
+     "time": "2026-11-23 02:00:00",
+     "pm25": 2.1
+    },
+    {
+     "time": "2026-11-23 03:00:00",
+     "pm25": 4.0
+    },
+    {
+     "time": "2026-11-23 04:00:00",
+     "pm25": 5.9
+    },
+    {
+     "time": "2026-11-23 05:00:00",
+     "pm25": 9.7
+    },
+    {
+     "time": "2026-11-23 06:00:00",
+     "pm25": 10.5
+    },
+    {
+     "time": "2026-11-23 07:00:00",
+     "pm25": 8.6
+    },
+    {
+     "time": "2026-11-23 08:00:00",
+     "pm25": 6.2
+    },
+    {
+     "time": "2026-11-23 09:00:00",
+     "pm25": 5.0
+    },
+    {
+     "time": "2026-11-23 10:00:00",
+     "pm25": 5.8
+    },
+    {
+     "time": "2026-11-23 11:00:00",
+     "pm25": 5.5
+    },
+    {
+     "time": "2026-11-23 12:00:00",
+     "pm25": 5.0
+    }
+   ],
+   "early_warning": {
+    "active": false,
+    "level": "Baik",
+    "advice": "Kualitas udara baik. Aktivitas luar ruang aman."
+   },
+   "data_quality": {
+    "needs_verification": false,
+    "bias_factor": 1.1,
+    "flags": [
+     "Dikoreksi dengan observasi stasiun (×1.1)."
+    ]
+   },
+   "drivers_24h": [
+    {
+     "faktor": "Udara beberapa jam terakhir kurang bersih",
+     "arah": "memperburuk",
+     "kontribusi_persen": 50.2,
+     "bobot": 0.67
+    },
+    {
+     "faktor": "Tren PM2.5 sedang naik",
+     "arah": "memperburuk",
+     "kontribusi_persen": 10.9,
+     "bobot": 0.17
+    },
+    {
+     "faktor": "Hujan membersihkan udara",
+     "arah": "memperbaik",
+     "kontribusi_persen": -3.9,
+     "bobot": 0.06
+    },
+    {
+     "faktor": "Karakter kota ini cenderung lebih berpolusi",
+     "arah": "memperburuk",
+     "kontribusi_persen": 3.3,
+     "bobot": 0.05
+    },
+    {
+     "faktor": "Kandungan asap/aerosol di atmosfer tinggi",
+     "arah": "memperburuk",
+     "kontribusi_persen": 2.6,
+     "bobot": 0.04
+    }
+   ]
+  },
+  {
+   "city": "Jayapura",
+   "lat": -2.5337,
+   "lon": 140.7181,
+   "now": {
+    "pm25": 4.8,
+    "pm25_24h_mean": 5.6,
+    "ispu": 18,
+    "category": "Baik"
+   },
+   "forecast": [
+    {
+     "horizon_h": 6,
+     "pm25": 5.4,
+     "pm25_low": 5.0,
+     "pm25_high": 5.8,
+     "pm25_24h_mean_est": 5.4,
+     "ispu": 17,
+     "category": "Baik"
+    },
+    {
+     "horizon_h": 12,
+     "pm25": 5.7,
+     "pm25_low": 4.9,
+     "pm25_high": 6.9,
+     "pm25_24h_mean_est": 5.7,
+     "ispu": 19,
+     "category": "Baik"
+    },
+    {
+     "horizon_h": 24,
+     "pm25": 5.6,
+     "pm25_low": 4.1,
+     "pm25_high": 8.0,
+     "pm25_24h_mean_est": 5.6,
+     "ispu": 18,
+     "category": "Baik"
+    }
+   ],
+   "history_24h": [
+    {
+     "time": "2026-11-22 13:00:00",
+     "pm25": 7.0
+    },
+    {
+     "time": "2026-11-22 14:00:00",
+     "pm25": 5.8
+    },
+    {
+     "time": "2026-11-22 15:00:00",
+     "pm25": 4.9
+    },
+    {
+     "time": "2026-11-22 16:00:00",
+     "pm25": 4.6
+    },
+    {
+     "time": "2026-11-22 17:00:00",
+     "pm25": 4.5
+    },
+    {
+     "time": "2026-11-22 18:00:00",
+     "pm25": 4.4
+    },
+    {
+     "time": "2026-11-22 19:00:00",
+     "pm25": 4.9
+    },
+    {
+     "time": "2026-11-22 20:00:00",
+     "pm25": 4.8
+    },
+    {
+     "time": "2026-11-22 21:00:00",
+     "pm25": 5.0
+    },
+    {
+     "time": "2026-11-22 22:00:00",
+     "pm25": 5.1
+    },
+    {
+     "time": "2026-11-22 23:00:00",
+     "pm25": 5.4
+    },
+    {
+     "time": "2026-11-23 00:00:00",
+     "pm25": 5.9
+    },
+    {
+     "time": "2026-11-23 01:00:00",
+     "pm25": 6.5
+    },
+    {
+     "time": "2026-11-23 02:00:00",
+     "pm25": 6.9
+    },
+    {
+     "time": "2026-11-23 03:00:00",
+     "pm25": 7.3
+    },
+    {
+     "time": "2026-11-23 04:00:00",
+     "pm25": 7.5
+    },
+    {
+     "time": "2026-11-23 05:00:00",
+     "pm25": 6.8
+    },
+    {
+     "time": "2026-11-23 06:00:00",
+     "pm25": 6.3
+    },
+    {
+     "time": "2026-11-23 07:00:00",
+     "pm25": 5.7
+    },
+    {
+     "time": "2026-11-23 08:00:00",
+     "pm25": 5.5
+    },
+    {
+     "time": "2026-11-23 09:00:00",
+     "pm25": 5.1
+    },
+    {
+     "time": "2026-11-23 10:00:00",
+     "pm25": 4.7
+    },
+    {
+     "time": "2026-11-23 11:00:00",
+     "pm25": 4.7
+    },
+    {
+     "time": "2026-11-23 12:00:00",
+     "pm25": 4.8
+    }
+   ],
+   "early_warning": {
+    "active": false,
+    "level": "Baik",
+    "advice": "Kualitas udara baik. Aktivitas luar ruang aman."
+   },
+   "data_quality": {
+    "needs_verification": false,
+    "bias_factor": 1.0,
+    "flags": []
+   },
+   "drivers_24h": [
+    {
+     "faktor": "Udara beberapa jam terakhir kurang bersih",
+     "arah": "memperburuk",
+     "kontribusi_persen": 29.4,
+     "bobot": 0.46
+    },
+    {
+     "faktor": "Karakter kota ini cenderung lebih bersih",
+     "arah": "memperbaik",
+     "kontribusi_persen": -9.2,
+     "bobot": 0.17
+    },
+    {
+     "faktor": "Udara kering membantu partikel tersebar",
+     "arah": "memperbaik",
+     "kontribusi_persen": -8.8,
+     "bobot": 0.17
+    },
+    {
+     "faktor": "Tren PM2.5 sedang turun",
+     "arah": "memperbaik",
+     "kontribusi_persen": -6.0,
+     "bobot": 0.11
+    },
+    {
+     "faktor": "Angin lemah, polutan mudah menumpuk",
+     "arah": "memperburuk",
+     "kontribusi_persen": 4.7,
+     "bobot": 0.08
+    }
+   ]
+  }
+ ],
+ "model_info": {
+  "horizons_h": [
+   6,
+   12,
+   24
+  ],
+  "ensemble_weights": {
+   "6": [
+    0.5084964902934951,
+    0.4915035097065049
+   ],
+   "12": [
+    0.5086117708637646,
+    0.49138822913623537
+   ],
+   "24": [
+    0.5067100214838108,
+    0.49328997851618905
+   ]
+  }
+ }
+}
