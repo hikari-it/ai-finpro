@@ -355,12 +355,19 @@ def health():
     return {"status":"ok","service":"udarakita-api"}
 
 @app.get(f"{settings.api_v1_prefix}/health/db")
-def db_health(db: Session=Depends(get_db)):
+def db_health(db: Session = Depends(get_db)):
     try:
         db.execute(text("SELECT 1"))
-        return {"status":"ok","database":"connected"}
+        return {
+            "status": "ok",
+            "database": "connected"
+        }
     except Exception as exc:
-        raise HTTPException(503,"Database belum dapat dihubungi") from exc
+        logger.exception("DATABASE CONNECTION FAILED")
+        raise HTTPException(
+            status_code=503,
+            detail="Database belum dapat dihubungi"
+        ) from exc
 
 @app.get(f"{settings.api_v1_prefix}/cities")
 def cities(db: Session=Depends(get_db)):
