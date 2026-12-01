@@ -302,7 +302,7 @@ footer{max-width:1240px;margin:0 auto;padding:24px 24px 48px;border-top:1px soli
         <div id="chart"></div>
         <div class="legend">
           <span><i class="sw"></i>Observasi PM2.5 terbaru</span>
-          <span><i class="sw f"></i>Prediksi model (6, 12, 24 jam)</span>
+          <span><i class="sw f"></i>Prediksi model (6, 12, 24 jam)</span><span><i class="sw u"></i>Rentang indikatif, bukan confidence interval model</span>
         </div>
       </article>
       <article class="why">
@@ -471,8 +471,14 @@ function renderSummary(c){
   warn.innerHTML = ico + (w >= 2
     ? `<div><h2>Peringatan dini: ${CAT[w].k}</h2><p>${ADVICE[w]}</p></div>`
     : `<div><h2>Tidak ada peringatan</h2><p>Prakiraan 24 jam ke depan belum mencapai kategori Tidak Sehat.</p></div>`);
-  $('#why').innerHTML = drivers(c).map(d =>
-    `<li><div class="wl"><span>${d.t}</span></div></li>`).join('');
+  $('#why').innerHTML = drivers(c).map(d => {
+    const pct = Math.max(0, Math.min(100, Math.round((Number(d.w) || 0) * 100)));
+    const direction = d.up ? 'Mendukung peningkatan' : 'Mendukung perbaikan';
+    return `<li>
+      <div class="wl"><span>${d.t}</span><b class="${d.up ? 'up' : 'down'}">${direction}</b></div>
+      <div class="bar" role="img" aria-label="Indikator visual ${pct} persen"><i style="width:${pct}%"></i></div>
+    </li>`;
+  }).join('');
 }
 function series(c){
   const pts = [[0,c.now],[6,c.f[0]],[12,c.f[1]],[24,c.f[2]]];
@@ -494,7 +500,7 @@ function renderChart(c){
   $('#chartTitle').textContent = 'Prakiraan ' + (isI ? 'ISPU' : 'PM2.5');
   $('#chartSub').textContent = isI
     ? 'Indeks ISPU dikonversi dari PM2.5. Titik menunjukkan observasi terbaru dan horizon prediksi model.'
-    : 'Satuan µg/m³. Titik prediksi 6, 12, dan 24 jam berasal dari model; garis di antaranya merupakan interpolasi visual.';
+    : 'Satuan µg/m³. Titik prediksi 6, 12, dan 24 jam berasal dari model; garis di antaranya interpolasi visual. Area bayangan hanya rentang indikatif, bukan confidence interval terukur.';
   const box = $('#chart'), W = Math.max(300, box.clientWidth || 640), H = W < 480 ? 250 : 300,
         m = {l:44,r:16,t:20,b:34}, {fv} = series(c);
   const peak = toM(Math.max(c.now, ...c.f));
@@ -507,6 +513,15 @@ function renderChart(c){
     svgText += `<rect x="${m.l}" y="${Y(hi)}" width="${W-m.l-m.r}" height="${Y(lo)-Y(hi)}" fill="var(${k.v})" fill-opacity=".13"/>`; });
   for(let i=0;i<=4;i++){const v=ymax*i/4;svgText+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#fff" stroke-opacity=".9"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${Math.round(v)}</text>`;}
   [[0,'Sekarang'],[6,'+6 j'],[12,'+12 j'],[24,'+24 j']].forEach(([h,t])=>svgText+=`<text x="${X(h)}" y="${H-10}" text-anchor="${h===24?'end':h===0?'start':'middle'}" font-size="12" fill="var(--mut)">${t}</text>`);
+  // Rentang visual indikatif di sekitar prakiraan. Bukan interval statistik dari model.
+  const band = h => {
+    const center = toM(fv(h));
+    const spread = Math.max(isI ? 4 : 1.5, center * 0.12);
+    return {lo: Math.max(0, center - spread), hi: Math.min(ymax, center + spread)};
+  };
+  const upper = Array.from({length:25},(_,h)=>`${X(h)},${Y(band(h).hi)}`).join(' ');
+  const lower = Array.from({length:25},(_,h)=>`${X(24-h)},${Y(band(24-h).lo)}`).join(' ');
+  svgText += `<polygon points="${upper} ${lower}" fill="var(--brand)" fill-opacity=".16" stroke="none"/>`;
   svgText += `<polyline fill="none" stroke="var(--brand)" stroke-width="2.8" stroke-dasharray="7 5" stroke-linejoin="round" points="${Array.from({length:25},(_,h)=>`${X(h)},${Y(toM(fv(h)))}`).join(' ')}"/>`;
   [[0,c.now],[6,c.f[0]],[12,c.f[1]],[24,c.f[2]]].forEach(([h,v])=>{
     const label=h===0?'Sekarang':`+${h} jam`, ty=Math.max(m.t+12,Y(toM(v))-12);
