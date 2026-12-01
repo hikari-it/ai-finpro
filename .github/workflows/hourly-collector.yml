@@ -1,0 +1,53 @@
+name: UdaraKita Hourly Data Pipeline
+
+on:
+  schedule:
+    # Run at minute 17 of every hour (UTC).
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: udarakita-hourly-pipeline
+  cancel-in-progress: false
+
+jobs:
+  collect-and-predict:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    env:
+      UDARAKITA_API_BASE: https://udarakita-api.vercel.app/api/v1
+      UDARAKITA_INGEST_KEY: ${{ secrets.UDARAKITA_INGEST_KEY }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install collector dependency
+        run: python -m pip install --upgrade pip requests
+
+      - name: Validate required secret
+        shell: bash
+        run: |
+          if [ -z "$UDARAKITA_INGEST_KEY" ]; then
+            echo "::error::GitHub secret UDARAKITA_INGEST_KEY belum disetel."
+            exit 1
+          fi
+
+      - name: Collect latest air-quality and weather observations
+        run: python collector/collect_open_meteo_fixed.py --past-days 2
+
+      - name: Generate updated 6h, 12h, and 24h predictions
+        run: |
+          curl --fail-with-body --silent --show-error \
+            --request POST \
+            --header "X-Ingest-Key: ${UDARAKITA_INGEST_KEY}" \
+            "${UDARAKITA_API_BASE}/admin/predictions/run"
