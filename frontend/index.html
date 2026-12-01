@@ -33,7 +33,7 @@ section[id]{scroll-margin-top:calc(var(--hh) + 16px)}
 .top nav a:hover{background:var(--sky);color:var(--ink)}
 .top nav a[aria-current=true]{background:var(--navy);color:#fff;font-weight:600}
 .pill{font-size:.82rem;font-weight:600;padding:6px 14px;border-radius:99px;background:#FFE7D6;color:#8A2E08;white-space:nowrap}
-.app{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:28px 24px 64px}
+.app{display:grid;grid-template-columns:minmax(0,1fr);gap:0;max-width:1240px;margin:0 auto;padding:28px 24px 64px}
 .app.collapsed{grid-template-columns:minmax(0,1fr)}
 .app.collapsed aside{display:none}
 .tgl{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;flex:none}
@@ -41,7 +41,7 @@ section[id]{scroll-margin-top:calc(var(--hh) + 16px)}
 .tgl svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tgl .bar{fill:currentColor;stroke:none;opacity:0;transition:opacity .15s}
 .tgl[aria-expanded=true] .bar{opacity:.28}
-aside{position:sticky;top:calc(var(--hh) + 28px);align-self:start;max-height:calc(100vh - var(--hh) - 48px);overflow-y:auto;padding:0 10px 16px 16px;background:#fff;border-radius:28px;box-shadow:var(--sh);scrollbar-width:thin;scrollbar-color:transparent transparent}
+aside{position:fixed;z-index:40;top:calc(var(--hh) + 24px);left:max(12px,calc((100vw - 1240px)/2));width:250px;max-height:calc(100vh - var(--hh) - 44px);max-height:calc(100dvh - var(--hh) - 44px);overflow-y:auto;padding:0 6px 12px 12px;background:#fff;border-radius:24px;box-shadow:0 20px 50px rgba(22,33,62,.22),0 2px 8px rgba(22,33,62,.08);animation:sidein .18s ease-out;scrollbar-width:thin;scrollbar-color:transparent transparent}
 aside:hover,aside:focus-within{scrollbar-color:#C3D1E1 transparent}
 aside::-webkit-scrollbar{width:6px}
 aside::-webkit-scrollbar-button{display:none}
@@ -49,7 +49,10 @@ aside::-webkit-scrollbar-track{background:transparent;margin:18px 0}
 aside::-webkit-scrollbar-thumb{background:transparent;border-radius:99px}
 aside:hover::-webkit-scrollbar-thumb,aside:focus-within::-webkit-scrollbar-thumb{background:#C3D1E1}
 aside h2{font-size:1.1rem;padding:0 4px 12px}
-.stick{position:sticky;top:0;z-index:3;margin:0 -10px 6px -16px;padding:16px 16px 10px;background:#fff}
+.stick{position:sticky;top:0;z-index:3;margin:0 -6px 6px -12px;padding:12px 18px 10px 12px;background:#fff}
+.scrim{position:fixed;inset:0;z-index:39;background:rgba(232,239,246,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.scrim[hidden]{display:none}
+@keyframes sidein{from{opacity:0;transform:translateY(-8px) scale(.98)}}
 .search{position:relative;margin-bottom:10px}
 .sort{display:flex;gap:4px;padding:3px;background:var(--soft);border-radius:12px}
 .sort button{flex:1;min-height:32px;padding:4px 8px;border:0;border-radius:9px;background:none;color:var(--mut);font-size:.82rem;font-weight:600;cursor:pointer}
@@ -72,16 +75,18 @@ main{display:flex;flex-direction:column;gap:28px;min-width:0}
 .head h1{font-size:2.4rem;font-weight:700;margin-bottom:6px}
 .head p{color:var(--mut)}
 .sum{display:flex;flex-direction:column;gap:20px}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 .tint,.hero>*{--t:color-mix(in srgb,var(--c) 20%,#fff)}
-#now{position:relative;overflow:hidden;isolation:isolate;min-height:310px;border-radius:32px;padding:34px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:linear-gradient(180deg,var(--top),var(--bot));box-shadow:var(--sh)}
+#now{position:relative;overflow:hidden;isolation:isolate;min-height:270px;border-radius:20px;padding:26px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:linear-gradient(180deg,var(--top),var(--bot));box-shadow:var(--sh)}
 #now[data-lv="0"]{--top:#5DB2F0;--bot:#DCEEFF;--cc:#fff;--co:.95;--hz:0;--sn:1}
 #now[data-lv="1"]{--top:#79B5E8;--bot:#EFEFE2;--cc:#fff;--co:.85;--hz:.1;--sn:.95}
 #now[data-lv="2"]{--top:#9CB3C6;--bot:#EBD8B6;--cc:#EBE6DD;--co:.7;--hz:.3;--sn:.75}
 #now[data-lv="3"]{--top:#B79F8B;--bot:#EBB98E;--cc:#DACBBE;--co:.6;--hz:.5;--sn:.5}
 #now[data-lv="4"]{--top:#A98A9E;--bot:#E7A284;--cc:#CDB6B2;--co:.55;--hz:.65;--sn:.3}
 .sky{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.nowc{display:flex;flex-direction:column;align-items:flex-start}
+.nowc{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;flex:1;align-self:stretch;gap:20px}
+.nt,.nb{display:flex;flex-direction:column;align-items:flex-start}
+.nb{gap:8px}
 .sp[hidden]{display:none}
 .sun{position:absolute;right:28px;top:20px;width:150px;height:150px;opacity:var(--sn);filter:blur(calc((1 - var(--sn))*5px))}
 .sun::before{content:'';position:absolute;inset:-30px;border-radius:50%;background:repeating-conic-gradient(rgba(255,240,180,.5) 0 3deg,transparent 3deg 14deg);-webkit-mask:radial-gradient(circle,transparent 24%,#000 30%,transparent 68%);mask:radial-gradient(circle,transparent 24%,#000 30%,transparent 68%);animation:spin 120s linear infinite}
@@ -96,18 +101,26 @@ main{display:flex;flex-direction:column;gap:28px;min-width:0}
 @keyframes sp{15%{opacity:.7}100%{opacity:0;transform:translate(-70px,-36px)}}
 @media (max-width:560px){.sun{width:110px;height:110px;right:12px;top:12px}.sun i{inset:26px}}
 @media (prefers-reduced-motion:reduce){.sun::before,.sun i,.cl,.haze,.sp{animation:none}.cl{left:var(--x)}.sp{opacity:.5}}
-.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.stats span{padding:8px 14px;border-radius:14px;background:rgba(255,255,255,.72);font-weight:600;font-size:.9rem}
+.stats{display:flex;flex-wrap:wrap;gap:10px}
+.stats span{padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.72);font-weight:600;font-size:.8rem}
 .stats span:first-child{background:var(--navy);color:#fff}
 .lbl{color:var(--mut);font-size:.92rem}
-.big{font:700 5.2rem/1 var(--head);letter-spacing:-.04em;margin:12px 0 18px}
+.big{font:700 4.4rem/1 var(--head);letter-spacing:-.04em;margin:14px 0 0;color:var(--navy)}
 .big small{font:500 1.05rem var(--body);color:var(--mut);letter-spacing:0;margin-left:8px}
-.badge{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:99px;font-weight:700;background:#fff;box-shadow:0 4px 12px rgba(22,33,62,.12)}
-.fcwrap{display:flex;flex-direction:column;justify-content:center;gap:14px}
-.fc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.tile{background:color-mix(in srgb,var(--c) 14%,#fff);border-radius:24px;padding:18px 18px 20px;box-shadow:var(--sh);border-bottom:6px solid var(--c)}
-.tile strong{display:block;font:700 2rem/1.1 var(--head);margin:6px 0 8px}
-.tile span{display:block;font-size:.9rem;font-weight:600;line-height:1.35}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;font-weight:600;font-size:.8rem;background:#fff;box-shadow:0 2px 8px rgba(22,33,62,.08)}
+.badge .dot{width:9px;height:9px}
+.fcwrap{background:#fff;border-radius:20px;padding:22px 22px 20px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:14px;justify-content:flex-start}
+.fch{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.fch h2{font-size:1.2rem}
+.fch span{font-size:.8rem;color:var(--mut);font-weight:500}
+.fc{display:flex;flex-direction:column;gap:12px}
+.tile{display:flex;align-items:center;gap:14px;padding:12px 18px;border-radius:14px;background:color-mix(in srgb,var(--c) 9%,#fff);border:1px solid color-mix(in srgb,var(--c) 28%,#fff)}
+.tile .ic{flex:none;width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid color-mix(in srgb,var(--c) 28%,#fff);display:grid;place-items:center}
+.tile .ic svg{width:18px;height:18px;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile .tx{min-width:0;line-height:1.25}
+.tile .lbl{color:var(--ink);font-weight:600;font-size:.88rem}
+.tile .cat{display:block;font-size:.78rem;font-weight:700;color:color-mix(in srgb,var(--c) 72%,#000)}
+.tile strong{margin-left:auto;font:700 1.7rem/1 var(--head)}
 .warn{display:flex;gap:16px;align-items:flex-start;padding:22px 26px;border-radius:26px;background:var(--navy);color:#fff;box-shadow:var(--sh)}
 .warn p{color:#C9D6EA}
 .warn svg{width:30px;height:30px;flex:none;margin-top:2px;stroke:var(--c);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -118,8 +131,9 @@ main{display:flex;flex-direction:column;gap:28px;min-width:0}
 .sec-h p{color:var(--mut);margin-top:4px}
 #chart{width:100%;position:relative}
 #chart svg{display:block;max-width:100%;border-radius:12px;touch-action:pan-y;cursor:crosshair;-webkit-tap-highlight-color:transparent}
-.chh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 16px;flex-wrap:wrap}
-.sort.inl{flex:none;width:max-content}
+.chh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 16px;flex-wrap:nowrap}
+.chh>div:first-child{flex:1 1 auto;min-width:0}
+.sort.inl{flex:none;width:max-content;margin-left:auto;align-self:flex-start}
 .sort.inl button{flex:none;padding:4px 16px}
 .tip{position:absolute;z-index:5;pointer-events:none;min-width:172px;max-width:230px;padding:10px 12px;background:var(--navy);color:#fff;border-radius:14px;box-shadow:0 8px 24px rgba(22,33,62,.28);font-size:.82rem;line-height:1.4}
 .tip[hidden]{display:none}
@@ -212,12 +226,8 @@ select:focus,input[type=text]:focus{border-color:var(--brand);outline:0}
 @keyframes b{50%{transform:translateY(-4px)}}
 footer{max-width:1240px;margin:0 auto;padding:24px 24px 48px;border-top:1px solid var(--line);color:var(--mut);font-size:.85rem}
 @media (max-width:960px){
- .app{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:20px}
- aside{position:static;max-height:none;overflow:visible;padding:16px}
- .stick{position:static;margin:0 0 12px;padding:0}
- #cities{flex-direction:row;overflow-x:auto;padding:2px 2px 10px;gap:8px}
- .city{width:auto;white-space:nowrap;background:var(--sky)}
- .city[aria-current=true]{background:var(--navy);color:#fff}
+ .app{padding-top:20px}
+ aside{width:min(300px,calc(100vw - 24px))}
  .hero,.two,.ai{grid-template-columns:minmax(0,1fr)}
  .two{gap:20px}
  main{gap:24px}
@@ -228,29 +238,27 @@ footer{max-width:1240px;margin:0 auto;padding:24px 24px 48px;border-top:1px soli
  .big{font-size:3.4rem}
  #now,.map,.slot{padding:22px}
  .map{padding:18px}
- .fc{grid-template-columns:minmax(0,1fr)}
- .tile{display:flex;align-items:baseline;gap:12px;padding:14px 16px}
- .tile .lbl{width:64px;flex:none}
- .tile strong{margin:0;font-size:1.5rem;min-width:56px}
+ .fcwrap{padding:18px}
  #chat{flex-direction:column}
  #chat .btn{width:100%}
  #chatPanel{right:12px;bottom:84px;padding:14px;max-height:calc(100vh - 104px);max-height:calc(100dvh - 104px)}
  .fab{right:14px;bottom:14px}
 }
 @media (max-width:460px){.top .pill{display:none}}
-@media (prefers-reduced-motion:reduce){.dots span{animation:none}}
+@media (prefers-reduced-motion:reduce){.dots span{animation:none}aside{animation:none}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cloud" viewBox="0 0 200 80"><g fill="currentColor"><ellipse cx="100" cy="56" rx="86" ry="20"/><circle cx="62" cy="40" r="24"/><circle cx="100" cy="30" r="30"/><circle cx="140" cy="42" r="22"/></g></symbol></svg>
 <header class="top">
-  <button class="tgl" id="sideToggle" type="button" aria-controls="side" aria-expanded="true" aria-label="Sembunyikan panel kota" title="Panel kota">
+  <button class="tgl" id="sideToggle" type="button" aria-controls="side" aria-expanded="false" aria-label="Tampilkan panel kota" title="Panel kota">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/><rect class="bar" x="3.5" y="4.5" width="5" height="15" rx="2"/></svg>
   </button>
   <a class="word" href="#ringkasan">UdaraKita</a>
   <nav aria-label="Navigasi utama"><a href="#ringkasan">Ringkasan</a><a href="#prakiraan">Prakiraan</a><a href="#peta">Peta</a><a href="#kesehatan">Kesehatan</a></nav>
   <time class="pill" id="stamp"></time>
 </header>
+<div class="scrim" id="scrim" hidden></div>
 
 <div class="app">
   <aside id="side" aria-label="Pilih kota">
@@ -273,11 +281,11 @@ footer{max-width:1240px;margin:0 auto;padding:24px 24px 48px;border-top:1px soli
     <section id="ringkasan" class="sum" aria-label="Ringkasan kualitas udara">
       <div class="head">
         <h1 id="cityName">Malang</h1>
-        <p id="upd">Menunggu data dari backend UdaraKita…</p>
+        <p id="upd">Menghubungkan ke backend UdaraKita…</p>
       </div>
       <div class="hero">
         <article id="now"></article>
-        <div class="fcwrap"><h2>Prakiraan PM2.5</h2><div class="fc" id="fc"></div></div>
+        <div class="fcwrap"><div class="fch"><h2>Prakiraan PM2.5</h2><span>24 jam ke depan (µg/m³)</span></div><div class="fc" id="fc"></div></div>
       </div>
       <article class="warn" id="warn" role="status"></article>
     </section>
@@ -293,13 +301,12 @@ footer{max-width:1240px;margin:0 auto;padding:24px 24px 48px;border-top:1px soli
         </div>
         <div id="chart"></div>
         <div class="legend">
-          <span><i class="sw"></i>Observasi 24 jam terakhir</span>
-          <span><i class="sw f"></i>Prakiraan</span>
-          <span><i class="sw u"></i>Rentang ketidakpastian</span>
+          <span><i class="sw"></i>Observasi PM2.5 terbaru</span>
+          <span><i class="sw f"></i>Prediksi model (6, 12, 24 jam)</span>
         </div>
       </article>
       <article class="why">
-        <div class="sec-h"><h2>Kenapa prakiraannya begini?</h2><p>Hal yang paling memengaruhi prakiraan 24 jam ke depan.</p></div>
+        <div class="sec-h"><h2>Bagaimana prakiraan dihasilkan?</h2><p>Ringkasan data yang digunakan oleh model UdaraKita.</p></div>
         <ul id="why"></ul>
       </article>
     </section>
@@ -344,7 +351,7 @@ footer{max-width:1240px;margin:0 auto;padding:24px 24px 48px;border-top:1px soli
 </div>
 
 <footer>
-  Data ditampilkan dari backend jika tersedia. Jika backend belum memiliki data, halaman menggunakan data ilustrasi. Sumber yang direncanakan: NASA FIRMS, Open-Meteo Air Quality (CAMS), Open-Meteo Weather, OpenAQ, dan BMKG. Kategori mengikuti ISPU.
+  Data PM2.5 diambil melalui backend UdaraKita dari Open-Meteo Air Quality/CAMS (estimasi model, bukan pengukuran stasiun ground-truth); variabel cuaca bersumber dari Open-Meteo Weather. Prakiraan dihasilkan model UdaraKita untuk horizon 6, 12, dan 24 jam. Kategori ISPU mengikuti Permen LHK P.14/2020.
 </footer>
 
 <!-- chatbot: tombol bulat kanan bawah -->
@@ -375,12 +382,7 @@ footer{max-width:1240px;margin:0 auto;padding:24px 24px 48px;border-top:1px soli
    Format kirim : POST JSON { context, ... }   Format balas : { "text": "..." } */
 const API_BASE = 'https://udarakita-api.vercel.app/api/v1';
 const AI_CONFIG = { chatEndpoint: `${API_BASE}/chat`, healthEndpoint: `${API_BASE}/health/recommendations` };
-const DATA_URL = `${API_BASE}/dashboard/cities`;
-const HISTORY_URL = `${API_BASE}/observations/history`;
-// Cache riwayat dipisahkan per kode kota dan diperbarui setiap 5 menit.
-const HISTORY_CACHE_TTL_MS = 5 * 60 * 1000;
-const historyCache = new Map();
-let chartRequestId = 0;
+const DATA_URL = `${API_BASE}/dashboard/cities`; // data kota + observasi terbaru + prediksi 6/12/24 jam
 
 /* ============ DATA ============ */
 const CAT = [
@@ -400,18 +402,7 @@ const ispuRaw = pm => { for (const [a,b,x,y] of BP) if (pm <= b) return x + (y-x
 const ispu = pm => Math.round(ispuRaw(pm));
 const fmt = n => n.toLocaleString('id-ID',{maximumFractionDigits:1});
 
-let DEMO = [
-  {id:'pekanbaru',name:'Pekanbaru',lon:101.4,lat:.5,now:170,f:[180,175,160],hot:1,seed:1},
-  {id:'pontianak',name:'Pontianak',lon:109.3,lat:0,now:100,f:[105,110,95],hot:1,seed:2},
-  {id:'palangkaraya',name:'Palangkaraya',lon:113.9,lat:-2.2,now:80,f:[85,90,70],hot:1,seed:3},
-  {id:'jakarta',name:'Jakarta',lon:106.8,lat:-6.2,now:22,f:[24,26,28],seed:4},
-  {id:'bandung',name:'Bandung',lon:107.6,lat:-6.9,now:19,f:[20,22,21],seed:5},
-  {id:'semarang',name:'Semarang',lon:110.4,lat:-7,now:17,f:[18,20,19],seed:6},
-  {id:'malang',name:'Malang',lon:112.6,lat:-8,now:12.4,f:[14.8,21,24],seed:7},
-  {id:'denpasar',name:'Denpasar',lon:115.2,lat:-8.65,now:9,f:[10,11,11],seed:8},
-  {id:'makassar',name:'Makassar',lon:119.4,lat:-5.1,now:11,f:[12,14,13],seed:9},
-  {id:'jayapura',name:'Jayapura',lon:140.7,lat:-2.5,now:7,f:[8,8,9],seed:10}
-];
+let DEMO = []; // diisi dari API production; tidak memakai data ilustrasi sebagai fallback
 let cur = 'malang';
 const city = () => DEMO.find(c => c.id === cur);
 const worst = c => Math.max(catIdx(c.now), ...c.f.map(catIdx));
@@ -419,14 +410,11 @@ const $ = s => document.querySelector(s);
 const col = i => `var(${CAT[i].v})`;
 
 function drivers(c){
-  const d = [
-    {t:'Udara beberapa jam terakhir kurang bersih',up:1,w:.8},
-    {t:'Angin cukup kencang, asap mudah tersebar',up:0,w:.6},
-    {t:'Udara lembap menahan partikel',up:1,w:.35},
-    {t:'Hujan membersihkan udara',up:0,w:.3}
+  return [
+    {t:'Riwayat PM2.5 per jam digunakan sebagai masukan model.',up:0,w:.8},
+    {t:'Variabel cuaca digunakan bersama riwayat kualitas udara.',up:0,w:.65},
+    {t:'Model menghasilkan prakiraan untuk horizon 6, 12, dan 24 jam.',up:0,w:.9}
   ];
-  if (c.hot) d.unshift({t:'Ada kebakaran lahan di sekitar kota',up:1,w:.95});
-  return d;
 }
 
 /* ============ RENDER ============ */
@@ -459,16 +447,21 @@ function setSky(now, i){
   const n = SKY_N[i];
   now.querySelectorAll('.sp').forEach((el, k) => { el.hidden = k >= n; });
 }
+const TICON = [
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14Z"/><path d="M5 19 13 11"/></svg>',
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h10a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 12h15a2.5 2.5 0 1 1-2.5 2.5"/><path d="M3 16h7a2 2 0 1 1-2 2"/></svg>',
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4.5M12 17.5v.01"/></svg>'
+];
 function renderSummary(c){
   const i = catIdx(c.now);
   $('#cityName').textContent = c.name;
   const now = $('#now'); now.style.setProperty('--c', col(i));
-  now.dataset.lv = i; setSky(now, i); now.querySelector('.nowc').innerHTML = `<p class="lbl">PM2.5 di ${c.name} saat ini</p><div class="big">${fmt(c.now)}<small>µg/m³</small></div>
-    <span class="badge"><span class="dot" style="--c:${col(i)}"></span>${CAT[i].k}, ISPU ${ispu(c.now)}</span>
-    <div class="stats"><span>Terburuk 24 jam: ${CAT[worst(c)].k}</span></div>`;
+  now.dataset.lv = i; setSky(now, i); now.querySelector('.nowc').innerHTML = `<div class="nt"><p class="lbl">PM2.5 di ${c.name} saat ini</p><div class="big">${fmt(c.now)}<small>µg/m³</small></div></div>
+    <div class="nb"><span class="badge"><span class="dot" style="--c:${col(i)}"></span>${CAT[i].k}, ISPU ${ispu(c.now)}</span>
+    <div class="stats"><span>Terburuk 24 jam: ${CAT[worst(c)].k}</span></div></div>`;
   $('#fc').innerHTML = c.f.map((v,k) => {
     const j = catIdx(v);
-    return `<div class="tile" style="--c:${col(j)}"><p class="lbl">+${[6,12,24][k]} jam</p><strong>${fmt(v)}</strong><span>${CAT[j].k}</span></div>`;
+    return `<div class="tile" style="--c:${col(j)}"><span class="ic">${TICON[Math.min(j,2)]}</span><div class="tx"><p class="lbl">+${[6,12,24][k]} jam</p><b class="cat">${CAT[j].k}</b></div><strong>${fmt(v)}</strong></div>`;
   }).join('');
   const w = worst(c), warn = $('#warn');
   warn.style.setProperty('--c', col(w >= 2 ? w : 0));
@@ -479,130 +472,68 @@ function renderSummary(c){
     ? `<div><h2>Peringatan dini: ${CAT[w].k}</h2><p>${ADVICE[w]}</p></div>`
     : `<div><h2>Tidak ada peringatan</h2><p>Prakiraan 24 jam ke depan belum mencapai kategori Tidak Sehat.</p></div>`);
   $('#why').innerHTML = drivers(c).map(d =>
-    `<li class="${d.up?'up':'down'}"><div class="wl"><span>${d.t}</span><b>${d.up?'Memperburuk':'Memperbaiki'}</b></div><div class="bar"><i style="width:${d.w*100}%"></i></div></li>`).join('');
+    `<li><div class="wl"><span>${d.t}</span></div></li>`).join('');
 }
-function series(c, observations){
+function series(c){
   const pts = [[0,c.now],[6,c.f[0]],[12,c.f[1]],[24,c.f[2]]];
-  const fv = h => { for (let i=0;i<3;i++){ const [h0,v0]=pts[i],[h1,v1]=pts[i+1]; if (h<=h1){ let t=(h-h0)/(h1-h0); t=t*t*(3-2*t); return v0+(v1-v0)*t; } } return pts[3][1]; };
-  // 24 observasi dipetakan dari -23 jam sampai 0 (terbaru); tidak membuat data sintetis.
-  const hist = k => {
-    if (!observations.length) return c.now;
-    const pos = Math.max(0, Math.min(observations.length-1, k + observations.length-1));
-    const lo = Math.floor(pos), hi = Math.min(observations.length-1, lo+1), t = pos-lo;
-    return Number(observations[lo].pm25) * (1-t) + Number(observations[hi].pm25) * t;
+  const fv = h => {
+    for (let i=0;i<3;i++){
+      const [h0,v0]=pts[i], [h1,v1]=pts[i+1];
+      if (h<=h1){ let t=(h-h0)/(h1-h0); t=t*t*(3-2*t); return v0+(v1-v0)*t; }
+    }
+    return pts[3][1];
   };
-  return {fv,hist};
+  return {fv};
 }
 const HALO = 'paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round"';
 let metric = 'pm', chartHide = () => {};
 const toM = v => metric === 'ispu' ? ispuRaw(v) : v;
 const fM = v => metric === 'ispu' ? String(Math.round(ispuRaw(v))) : fmt(v);
-// zona waktu lokal kota (WIB/WITA/WIT) dari bujur
-const tzOf = c => c.lon >= 130 ? ['Asia/Jayapura','WIT'] : c.lon >= 115 ? ['Asia/Makassar','WITA'] : ['Asia/Jakarta','WIB'];
-async function renderChart(c){
-  const requestId = ++chartRequestId;
-  const cachedHistory = historyCache.get(c.id);
-  let observations = cachedHistory && (Date.now() - cachedHistory.fetchedAt < HISTORY_CACHE_TTL_MS)
-    ? cachedHistory.observations : null;
-  if (!observations) {
-    const box = $('#chart');
-    box.innerHTML = '<p class="empty">Memuat observasi historis dari PostgreSQL…</p>';
-    try {
-      const url = `${HISTORY_URL}?city_code=${encodeURIComponent(c.id)}&hours=24`;
-      const response = await fetch(url);
-      if (!response.ok) throw new Error(`API riwayat ${response.status}`);
-      const payload = await response.json();
-      observations = Array.isArray(payload.observations) ? payload.observations : [];
-      if (!observations.length) throw new Error('Belum ada observasi historis untuk kota ini.');
-      observations.sort((a,b) => new Date(a.observed_at)-new Date(b.observed_at));
-      historyCache.set(c.id, { observations, fetchedAt: Date.now() });
-    } catch (err) {
-      if (requestId !== chartRequestId || city().id !== c.id) return;
-      box.innerHTML = `<p class="empty">Riwayat ${c.name} gagal dimuat: ${String(err.message || err)}. Coba pilih kota lagi atau periksa koneksi backend.</p>`;
-      return;
-    }
-  }
-  if (requestId !== chartRequestId || city().id !== c.id) return;
+function renderChart(c){
   const isI = metric === 'ispu';
-  $('#chartTitle').textContent = 'Observasi dan prakiraan ' + (isI ? 'ISPU' : 'PM2.5');
-  $('#chartSub').textContent = isI ? 'Indeks ISPU (0–500) dihitung dari PM2.5 menggunakan breakpoint konversi yang diterapkan aplikasi. Warna latar mengikuti kategori.' : 'Satuan µg/m³. Observasi historis dari PostgreSQL; garis putus-putus adalah prakiraan model.';
+  $('#chartTitle').textContent = 'Prakiraan ' + (isI ? 'ISPU' : 'PM2.5');
+  $('#chartSub').textContent = isI
+    ? 'Indeks ISPU dikonversi dari PM2.5. Titik menunjukkan observasi terbaru dan horizon prediksi model.'
+    : 'Satuan µg/m³. Titik prediksi 6, 12, dan 24 jam berasal dari model; garis di antaranya merupakan interpolasi visual.';
   const box = $('#chart'), W = Math.max(300, box.clientWidth || 640), H = W < 480 ? 250 : 300,
-        m = {l:44,r:16,t:20,b:34}, {fv,hist} = series(c, observations);
-  const rng = h => { const v = fv(h), d = v*(.03+.17*h/24); return [Math.max(0,v-d), v+d]; };
-  const peak = toM(Math.max(...Array.from({length:49},(_,i)=>i<24?hist(i-24):fv(i-24)*1.2)));
-  const ymax = isI ? Math.max(100, Math.ceil(peak*1.1/20)*20) : Math.max(60, Math.ceil(peak*1.1/10)*10);
-  // 24 titik observasi hourly mencakup -23 jam sampai sekarang; prakiraan sampai +24 jam.
-  const X = k => m.l + (k+23)/47*(W-m.l-m.r), Y = v => H-m.b - v/ymax*(H-m.t-m.b);
+        m = {l:44,r:16,t:20,b:34}, {fv} = series(c);
+  const peak = toM(Math.max(c.now, ...c.f));
+  const ymax = isI ? Math.max(100, Math.ceil(peak*1.2/20)*20) : Math.max(20, Math.ceil(peak*1.2/10)*10);
+  const X = h => m.l + h/24*(W-m.l-m.r), Y = v => H-m.b - v/ymax*(H-m.t-m.b);
   const edges = isI ? [0,50,100,200,300,Infinity] : [0,...CAT.slice(0,4).map(k=>k.max),Infinity];
-  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" tabindex="0" role="group" aria-label="Grafik ${isI?'ISPU':'PM2.5'} ${c.name}: observasi 24 jam terakhir dan prakiraan 24 jam ke depan. Gunakan tombol panah kiri dan kanan untuk membaca nilai tiap jam.">`;
-  CAT.forEach((k,i) => { const lo = edges[i], hi = Math.min(edges[i+1], ymax); if (lo >= ymax) return;
-    s += `<rect x="${m.l}" y="${Y(hi)}" width="${W-m.l-m.r}" height="${Y(lo)-Y(hi)}" fill="var(${k.v})" fill-opacity=".16"/>`; });
-  for (let i=0;i<=4;i++){ const v = ymax*i/4; s += `<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#fff" stroke-opacity=".9" stroke-width="1"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${Math.round(v)}</text>`; }
-  [[-23,'-23 j'],[-12,'-12 j'],[0,'Sekarang'],[12,'+12 j'],[24,'+24 j']].forEach(([k,t]) => s += `<text x="${X(k)}" y="${H-10}" text-anchor="${k===24?'end':k===-23?'start':'middle'}" font-size="12" fill="var(--mut)">${t}</text>`);
-  s += `<line x1="${X(0)}" x2="${X(0)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--mut)" stroke-dasharray="3 4"/>`;
-  const up=[], lo=[]; for (let h=0;h<=24;h++){ const [a,b]=rng(h); up.push(`${X(h)},${Y(toM(b))}`); lo.unshift(`${X(h)},${Y(toM(a))}`); }
-  s += `<polygon points="${up.concat(lo).join(' ')}" fill="var(--brand)" fill-opacity=".22"/>`;
-  s += `<polyline fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round" points="${observations.map((o,i)=>`${X(i-(observations.length-1))},${Y(toM(Number(o.pm25)))}`).join(' ')}"/>`;
-  s += `<polyline fill="none" stroke="var(--brand)" stroke-width="2.6" stroke-dasharray="7 5" points="${Array.from({length:25},(_,h)=>`${X(h)},${Y(toM(fv(h)))}`).join(' ')}"/>`;
-  [6,12,24].forEach(h => { const v=fv(h), ty = Math.max(m.t-2, Y(toM(v))-12);
-    s += `<circle cx="${X(h)}" cy="${Y(toM(v))}" r="5" fill="var(--brand)" stroke="#fff" stroke-width="2"/><text x="${X(h)}" y="${ty}" text-anchor="${h===24?'end':'middle'}" font-size="13" font-weight="700" fill="var(--ink)" ${HALO}>${fM(v)}</text>`; });
-  s += `<g id="xh" visibility="hidden" pointer-events="none"><line id="xl" y1="${m.t}" y2="${H-m.b}" stroke="var(--ink)" stroke-width="1.5"/><line id="xr" stroke="var(--brand)" stroke-width="6" stroke-linecap="round" stroke-opacity=".5"/><circle id="xd" r="6.5" stroke="var(--ink)" stroke-width="2.5"/></g>`;
-  box.innerHTML = s + '</svg><div class="tip" id="tip" hidden></div><div class="sr" id="chartLive" aria-live="polite"></div>';
-
-  const svg = box.querySelector('svg'), g = svg.querySelector('#xh'), xl = svg.querySelector('#xl'),
-        xr = svg.querySelector('#xr'), xd = svg.querySelector('#xd'), tip = box.querySelector('#tip'), live = box.querySelector('#chartLive');
-  const [zone, zl] = tzOf(c), unit = isI ? 'ISPU' : 'µg/m³';
-  const hhmm = k => new Date(Date.now() + k*36e5).toLocaleTimeString('en-GB', {timeZone:zone, hour:'2-digit', minute:'2-digit', hourCycle:'h23'});
-  const rel = k => k === 0 ? 'Sekarang' : (k > 0 ? '+' : '−') + Math.abs(k) + ' jam';
-  let cur = null;
-  function hide(){ g.setAttribute('visibility','hidden'); tip.hidden = true; cur = null; }
-  function show(k, speak){
-    k = Math.max(-24, Math.min(24, k)); cur = k;
-    const fc = k > 0, v = fc ? fv(k) : hist(k), i = catIdx(v), px = X(k), py = Y(toM(v));
-    g.setAttribute('visibility','visible');
-    xl.setAttribute('x1', px); xl.setAttribute('x2', px);
-    xd.setAttribute('cx', px); xd.setAttribute('cy', py); xd.style.fill = col(i);
-    xr.setAttribute('visibility', fc ? 'visible' : 'hidden');
-    let range = 'Data observasi';
-    if (fc){ const [a,b] = rng(k); xr.setAttribute('x1', px); xr.setAttribute('x2', px); xr.setAttribute('y1', Y(toM(b))); xr.setAttribute('y2', Y(toM(a)));
-      range = `Rentang ${fM(a)} – ${fM(b)} ${unit}`; }
-    let when;
-    if (k <= 0 && observations.length) {
-      const index = Math.max(0, Math.min(observations.length-1, Math.round(k + observations.length-1)));
-      const stamp = new Date(observations[index].observed_at);
-      const dateText = stamp.toLocaleDateString('id-ID', {timeZone:zone, day:'2-digit', month:'short'});
-      const timeText = stamp.toLocaleTimeString('en-GB', {timeZone:zone, hour:'2-digit', minute:'2-digit', hourCycle:'h23'});
-      when = `${dateText} · ${timeText} ${zl}${k===0?' · Observasi terbaru':''}`;
-    } else {
-      when = `${rel(k)} · ~${hhmm(k)} ${zl}`;
-    }
-    const kind = fc ? 'PRAKIRAAN MODEL' : 'OBSERVASI AKTUAL';
-    const metricLine = isI
-      ? `<div class="tm"><b>ISPU ${Math.round(ispuRaw(v))}</b></div><div class="tr">PM2.5 ${fmt(v)} µg/m³</div>`
-      : `<div class="tm"><b>${fmt(v)} µg/m³</b> PM2.5</div><div class="tr">ISPU ≈ ${ispu(v)}</div>`;
-    tip.innerHTML = `<div class="tw">${kind} · ${when}</div>${metricLine}<div class="tc"><span class="dot" style="--c:${col(i)}"></span>${CAT[i].k}</div><div class="tr">${range}</div>`;
-    tip.hidden = false;
-    const w = tip.offsetWidth, h = tip.offsetHeight;
-    let left = px + 14; if (left + w > W - 4) left = px - 14 - w;
-    tip.style.left = Math.max(4, left) + 'px';
-    tip.style.top = Math.max(4, py < H/2 ? H - m.b - h - 8 : m.t + 4) + 'px';
-    if (speak) live.textContent = `${fc ? 'Prakiraan model' : 'Observasi aktual'}, ${when}: PM2.5 ${fmt(v)} mikrogram per meter kubik, ISPU sekitar ${ispu(v)}, ${CAT[i].k}. ${range}.`;
-  }
-  const kAt = e => { const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * (W / r.width);
-    return Math.round((px - m.l) / (W - m.l - m.r) * 47 - 23); };
-  svg.addEventListener('pointerdown', e => show(kAt(e)));
-  svg.addEventListener('pointermove', e => show(kAt(e)));
-  svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); });
-  svg.addEventListener('focus', () => show(cur ?? 0, true));
-  svg.addEventListener('blur', hide);
-  svg.addEventListener('keydown', e => {
-    const mv = {ArrowLeft:-1, ArrowRight:1, PageDown:-6, PageUp:6}[e.key];
-    if (mv !== undefined){ e.preventDefault(); show((cur ?? 0) + mv, true); }
-    else if (e.key === 'Home'){ e.preventDefault(); show(-24, true); }
-    else if (e.key === 'End'){ e.preventDefault(); show(24, true); }
-    else if (e.key === 'Escape') hide();
+  let svgText = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" tabindex="0" role="group" aria-label="Grafik prakiraan ${isI?'ISPU':'PM2.5'} ${c.name} dari sekarang hingga 24 jam ke depan. Gunakan tombol panah untuk membaca nilai."`;
+  svgText += `>`;
+  CAT.forEach((k,i) => { const lo=edges[i], hi=Math.min(edges[i+1],ymax); if(lo>=ymax)return;
+    svgText += `<rect x="${m.l}" y="${Y(hi)}" width="${W-m.l-m.r}" height="${Y(lo)-Y(hi)}" fill="var(${k.v})" fill-opacity=".13"/>`; });
+  for(let i=0;i<=4;i++){const v=ymax*i/4;svgText+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#fff" stroke-opacity=".9"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${Math.round(v)}</text>`;}
+  [[0,'Sekarang'],[6,'+6 j'],[12,'+12 j'],[24,'+24 j']].forEach(([h,t])=>svgText+=`<text x="${X(h)}" y="${H-10}" text-anchor="${h===24?'end':h===0?'start':'middle'}" font-size="12" fill="var(--mut)">${t}</text>`);
+  svgText += `<polyline fill="none" stroke="var(--brand)" stroke-width="2.8" stroke-dasharray="7 5" stroke-linejoin="round" points="${Array.from({length:25},(_,h)=>`${X(h)},${Y(toM(fv(h)))}`).join(' ')}"/>`;
+  [[0,c.now],[6,c.f[0]],[12,c.f[1]],[24,c.f[2]]].forEach(([h,v])=>{
+    const label=h===0?'Sekarang':`+${h} jam`, ty=Math.max(m.t+12,Y(toM(v))-12);
+    svgText+=`<circle cx="${X(h)}" cy="${Y(toM(v))}" r="5" fill="var(--brand)" stroke="#fff" stroke-width="2"/><text x="${X(h)}" y="${ty}" text-anchor="${h===24?'end':h===0?'start':'middle'}" font-size="12" font-weight="700" fill="var(--ink)" ${HALO}>${fM(v)}</text>`;
   });
-  chartHide = hide;
+  svgText += `<g id="chartCursor" visibility="hidden" pointer-events="none"><line id="chartCursorLine" y1="${m.t}" y2="${H-m.b}" stroke="var(--ink)" stroke-dasharray="3 4"/><circle id="chartCursorDot" r="6" stroke="#fff" stroke-width="2"/></g>`;
+  box.innerHTML=svgText+'</svg><div class="tip" id="tip" hidden></div><div class="sr" id="chartLive" aria-live="polite"></div>';
+  const svg=box.querySelector('svg'), g=svg.querySelector('#chartCursor'), line=svg.querySelector('#chartCursorLine'), dot=svg.querySelector('#chartCursorDot'), tip=box.querySelector('#tip'), live=box.querySelector('#chartLive');
+  const marks=[0,6,12,24]; let current=0;
+  function hide(){g.setAttribute('visibility','hidden');tip.hidden=true;}
+  function show(h,speak=false){
+    h=marks.reduce((a,b)=>Math.abs(b-h)<Math.abs(a-h)?b:a,marks[0]); current=h;
+    const v=h===0?c.now:c.f[marks.indexOf(h)-1], i=catIdx(v), px=X(h), py=Y(toM(v));
+    g.setAttribute('visibility','visible');line.setAttribute('x1',px);line.setAttribute('x2',px);dot.setAttribute('cx',px);dot.setAttribute('cy',py);dot.style.fill=col(i);
+    const label=h===0?'Observasi terbaru':`Prediksi +${h} jam`;
+    tip.innerHTML=`<div class="tw">${label}</div><div class="tm"><b>${fmt(v)}</b> µg/m³ PM2.5</div><div class="tc"><span class="dot" style="--c:${col(i)}"></span>ISPU ≈ ${ispu(v)} · ${CAT[i].k}</div>`;
+    tip.hidden=false;const tw=tip.offsetWidth,th=tip.offsetHeight;let left=px+14;if(left+tw>W-4)left=px-14-tw;
+    tip.style.left=Math.max(4,left)+'px';tip.style.top=Math.max(4,py<H/2?H-m.b-th-8:m.t+4)+'px';
+    if(speak)live.textContent=`${label}: PM2.5 ${fmt(v)} mikrogram per meter kubik, ISPU sekitar ${ispu(v)}, ${CAT[i].k}.`;
+  }
+  const nearest=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*(W/r.width);return Math.max(0,Math.min(24,Math.round((px-m.l)/(W-m.l-m.r)*24)));};
+  svg.addEventListener('pointerdown',e=>show(nearest(e)));
+  svg.addEventListener('pointermove',e=>show(nearest(e)));
+  svg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hide();});
+  svg.addEventListener('focus',()=>show(current,true));svg.addEventListener('blur',hide);
+  svg.addEventListener('keydown',e=>{const idx=marks.indexOf(current),step={ArrowLeft:-1,ArrowRight:1,PageDown:-1,PageUp:1}[e.key];if(step){e.preventDefault();show(marks[Math.max(0,Math.min(3,idx+step))],true);}else if(e.key==='Home'){e.preventDefault();show(0,true);}else if(e.key==='End'){e.preventDefault();show(24,true);}else if(e.key==='Escape')hide();});
+  chartHide=hide;
 }
 document.addEventListener('pointerdown', e => { if (!$('#chart').contains(e.target)) chartHide(); });
 $('#metric').addEventListener('click', e => { const b = e.target.closest('button[data-m]'); if (!b) return;
@@ -694,9 +625,7 @@ function renderMap(){
   $('#mapLegend').innerHTML = CAT.map(k => `<span><span class="dot" style="--c:var(${k.v})"></span>${k.k}</span>`).join('');
 }
 function select(id){
-  // Satu sumber state kota terpilih untuk ringkasan, grafik, peta, dan chatbot.
   cur = id; const c = city();
-  if (!c) return;
   renderList(); renderSummary(c); renderChart(c); renderMap(); updChatCity();
   $('#advice').innerHTML = '<p class="empty">Pilih profil dan aktivitas, lalu minta rekomendasi untuk kota ini.</p>';
 }
@@ -858,30 +787,31 @@ document.querySelector('.top').addEventListener('click', e => {
 });
 
 /* ============ EVENT & MULAI ============ */
-$('#cities').addEventListener('click', e => { const b = e.target.closest('.city'); if (b) select(b.dataset.id); });
+$('#cities').addEventListener('click', e => { const b = e.target.closest('.city'); if (b){ select(b.dataset.id); setSide(false); } });
 
 /* ============ PENCARIAN KOTA & TOGEL SIDEBAR ============ */
-const app = $('.app'), tgl = $('#sideToggle'), qi = $('#citySearch');
-function setSide(open, save = true){
+const app = $('.app'), tgl = $('#sideToggle'), qi = $('#citySearch'), scrim = $('#scrim');
+function setSide(open){
   app.classList.toggle('collapsed', !open);
+  scrim.hidden = !open;
   tgl.setAttribute('aria-expanded', open);
   tgl.setAttribute('aria-label', open ? 'Sembunyikan panel kota' : 'Tampilkan panel kota');
-  if (save) try { localStorage.setItem('udarakita.side', open ? '1' : '0'); } catch {}
 }
-let saved = null; try { saved = localStorage.getItem('udarakita.side'); } catch {}
-setSide(saved !== '0', false);
+setSide(false);
 tgl.addEventListener('click', () => setSide(app.classList.contains('collapsed')));
+scrim.addEventListener('click', () => setSide(false));
 $('#sort').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (!b) return;
   sortBy = b.dataset.s;
   document.querySelectorAll('#sort button').forEach(x => x.setAttribute('aria-pressed', x === b));
   renderList(); });
 qi.addEventListener('input', () => { query = qi.value; renderList(); });
 qi.addEventListener('keydown', e => {
-  if (e.key === 'Enter'){ e.preventDefault(); const f = visible()[0]; if (f) select(f.id); }
+  if (e.key === 'Enter'){ e.preventDefault(); const f = visible()[0]; if (f){ select(f.id); setSide(false); } }
   else if (e.key === 'Escape' && query){ e.preventDefault(); query = qi.value = ''; renderList(); }
 });
 $('#clrSearch').addEventListener('click', () => { query = qi.value = ''; renderList(); qi.focus(); });
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !app.classList.contains('collapsed') && !(document.activeElement === qi && query)){ setSide(false); tgl.focus(); return; }
   if (e.key === '/' && !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName) && !e.ctrlKey && !e.metaKey){
     e.preventDefault(); setSide(true); qi.focus(); qi.select();
   }
@@ -894,21 +824,34 @@ new ResizeObserver(() => { const c = city(); if (!c) return;
   .observe(document.querySelector('main'));
 async function loadDashboard(){
   try {
-    const r = await fetch(DATA_URL);
-    if (!r.ok) throw new Error(`API ${r.status}`);
-    const rows = await r.json();
-    if (Array.isArray(rows) && rows.length) {
-      DEMO = rows;
-      if (!DEMO.some(c => c.id === cur)) cur = DEMO[0].id;
-      $('#upd').textContent = 'Data dari backend UdaraKita · diperbarui berdasarkan sumber data';
+    const response = await fetch(DATA_URL, {cache:'no-store'});
+    if (!response.ok) throw new Error(`API ${response.status}`);
+    const rows = await response.json();
+    if (!Array.isArray(rows) || !rows.length) throw new Error('API belum memiliki data kota dan prediksi.');
+    DEMO = rows.map((r,index)=>({
+      id:String(r.id), name:String(r.name), lon:Number(r.lon), lat:Number(r.lat),
+      now:Number(r.now), f:Array.isArray(r.f)?r.f.map(Number):[], hot:Number(r.hot||0), seed:Number(r.seed||index+1)
+    })).filter(c=>c.id && c.name && Number.isFinite(c.now) && c.f.length===3 && c.f.every(Number.isFinite) && Number.isFinite(c.lon) && Number.isFinite(c.lat));
+    if (!DEMO.length) throw new Error('Format data dashboard dari API tidak sesuai.');
+    if (!DEMO.some(c=>c.id===cur)) cur=DEMO[0].id;
+    $('#upd').textContent='Data dari backend UdaraKita · estimasi Open-Meteo/CAMS · hasil prediksi model terakhir';
+    select(cur);
+  } catch(err) {
+    console.error('Gagal memuat dashboard UdaraKita:',err);
+    if (DEMO.length) {
+      $('#upd').textContent='Koneksi API terputus · menampilkan data backend terakhir yang berhasil dimuat';
     } else {
-      $('#upd').textContent = 'Belum ada data observasi dan prakiraan tersimpan · menampilkan data ilustrasi';
+      $('#cityName').textContent='Data belum tersedia';
+      $('#upd').textContent='Backend UdaraKita belum dapat dihubungi. Periksa koneksi API.';
+      $('#cities').innerHTML='<p class="none">Data kota belum berhasil dimuat.</p>';
+      $('#now').innerHTML='<div class="nowc"><p class="lbl">Data PM2.5 belum tersedia</p><p class="empty">Coba muat ulang halaman beberapa saat lagi.</p></div>';
+      $('#fc').innerHTML='<p class="empty">Prakiraan belum tersedia.</p>';
+      $('#chart').innerHTML='<p class="empty">Grafik menunggu data dari backend.</p>';
+      $('#warn').textContent='Peringatan kualitas udara belum tersedia karena data belum berhasil dimuat.';
+      $('#why').innerHTML='';
+      $('#map').innerHTML='<p class="nomap">Peta menunggu data kota dari backend.</p>';
     }
-  } catch (err) {
-    $('#upd').textContent = 'Backend belum terhubung · menampilkan data ilustrasi';
-    console.warn('UdaraKita API belum tersedia:', err);
   }
-  select(cur);
 }
 loadDashboard();
 setInterval(loadDashboard, 5 * 60 * 1000);
