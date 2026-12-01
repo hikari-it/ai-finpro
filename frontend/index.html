@@ -301,12 +301,13 @@ footer{max-width:1240px;margin:0 auto;padding:24px 24px 48px;border-top:1px soli
         </div>
         <div id="chart"></div>
         <div class="legend">
-          <span><i class="sw"></i>Observasi PM2.5 terbaru</span>
-          <span><i class="sw f"></i>Prediksi model (6, 12, 24 jam)</span><span><i class="sw u"></i>Rentang indikatif, bukan confidence interval model</span>
+          <span><i class="sw"></i>Observasi 24 jam terakhir</span>
+          <span><i class="sw f"></i>Prakiraan model (6, 12, 24 jam)</span>
+          <span><i class="sw u"></i>Rentang indikatif prakiraan</span>
         </div>
       </article>
       <article class="why">
-        <div class="sec-h"><h2>Bagaimana prakiraan dihasilkan?</h2><p>Ringkasan data yang digunakan oleh model UdaraKita.</p></div>
+        <div class="sec-h"><h2>Kenapa prakiraannya begini?</h2><p>Indikasi faktor umum yang dapat memengaruhi kualitas udara; bukan atribusi penyebab yang diukur langsung.</p></div>
         <ul id="why"></ul>
       </article>
     </section>
@@ -383,6 +384,9 @@ footer{max-width:1240px;margin:0 auto;padding:24px 24px 48px;border-top:1px soli
 const API_BASE = 'https://udarakita-api.vercel.app/api/v1';
 const AI_CONFIG = { chatEndpoint: `${API_BASE}/chat`, healthEndpoint: `${API_BASE}/health/recommendations` };
 const DATA_URL = `${API_BASE}/dashboard/cities`; // data kota + observasi terbaru + prediksi 6/12/24 jam
+const HISTORY_URL = `${API_BASE}/observations/history`;
+const historyCache = new Map();
+let chartRequestId = 0;
 
 /* ============ DATA ============ */
 const CAT = [
@@ -410,11 +414,14 @@ const $ = s => document.querySelector(s);
 const col = i => `var(${CAT[i].v})`;
 
 function drivers(c){
-  return [
-    {t:'Riwayat PM2.5 per jam digunakan sebagai masukan model.',up:0,w:.8},
-    {t:'Variabel cuaca digunakan bersama riwayat kualitas udara.',up:0,w:.65},
-    {t:'Model menghasilkan prakiraan untuk horizon 6, 12, dan 24 jam.',up:0,w:.9}
+  const d = [
+    {t:'Udara beberapa jam terakhir kurang bersih',up:1,w:.8},
+    {t:'Angin cukup kencang, asap mudah tersebar',up:0,w:.6},
+    {t:'Udara lembap menahan partikel',up:1,w:.35},
+    {t:'Hujan membersihkan udara',up:0,w:.3}
   ];
+  if (c.hot) d.unshift({t:'Ada indikasi kebakaran lahan di sekitar kota',up:1,w:.95});
+  return d;
 }
 
 /* ============ RENDER ============ */
@@ -471,16 +478,10 @@ function renderSummary(c){
   warn.innerHTML = ico + (w >= 2
     ? `<div><h2>Peringatan dini: ${CAT[w].k}</h2><p>${ADVICE[w]}</p></div>`
     : `<div><h2>Tidak ada peringatan</h2><p>Prakiraan 24 jam ke depan belum mencapai kategori Tidak Sehat.</p></div>`);
-  $('#why').innerHTML = drivers(c).map(d => {
-    const pct = Math.max(0, Math.min(100, Math.round((Number(d.w) || 0) * 100)));
-    const direction = d.up ? 'Mendukung peningkatan' : 'Mendukung perbaikan';
-    return `<li>
-      <div class="wl"><span>${d.t}</span><b class="${d.up ? 'up' : 'down'}">${direction}</b></div>
-      <div class="bar" role="img" aria-label="Indikator visual ${pct} persen"><i style="width:${pct}%"></i></div>
-    </li>`;
-  }).join('');
+  $('#why').innerHTML = drivers(c).map(d =>
+    `<li class="${d.up?'up':'down'}"><div class="wl"><span>${d.t}</span><b>${d.up?'Memperburuk':'Memperbaiki'}</b></div><div class="bar"><i style="width:${d.w*100}%"></i></div></li>`).join('');
 }
-function series(c){
+function series(c, observations){
   const pts = [[0,c.now],[6,c.f[0]],[12,c.f[1]],[24,c.f[2]]];
   const fv = h => {
     for (let i=0;i<3;i++){
@@ -489,65 +490,97 @@ function series(c){
     }
     return pts[3][1];
   };
-  return {fv};
+  const hist = k => {
+    if (!observations.length) return c.now;
+    const pos = Math.max(0, Math.min(observations.length-1, (k+24)/24*(observations.length-1)));
+    const lo = Math.floor(pos), hi = Math.min(observations.length-1, lo+1), t = pos-lo;
+    return Number(observations[lo].pm25)*(1-t) + Number(observations[hi].pm25)*t;
+  };
+  return {fv,hist};
 }
 const HALO = 'paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round"';
 let metric = 'pm', chartHide = () => {};
 const toM = v => metric === 'ispu' ? ispuRaw(v) : v;
 const fM = v => metric === 'ispu' ? String(Math.round(ispuRaw(v))) : fmt(v);
-function renderChart(c){
+const tzOf = c => c.lon >= 130 ? ['Asia/Jayapura','WIT'] : c.lon >= 115 ? ['Asia/Makassar','WITA'] : ['Asia/Jakarta','WIB'];
+
+async function renderChart(c){
+  const requestId = ++chartRequestId;
+  const box = $('#chart');
+  let observations = historyCache.get(c.id);
+  if (!observations) {
+    box.innerHTML = '<p class="empty">Memuat observasi historis 24 jam dari database…</p>';
+    try {
+      const url = `${HISTORY_URL}?city_code=${encodeURIComponent(c.id)}&hours=24`;
+      const response = await fetch(url, {cache:'no-store'});
+      if (!response.ok) throw new Error(`API riwayat ${response.status}`);
+      const payload = await response.json();
+      observations = Array.isArray(payload.observations) ? payload.observations : [];
+      observations.sort((a,b)=>new Date(a.observed_at)-new Date(b.observed_at));
+      if (!observations.length) throw new Error('Belum ada observasi dalam 24 jam terakhir. Data historis perlu diperbarui oleh collector.');
+      historyCache.set(c.id, observations);
+    } catch(err) {
+      if (requestId !== chartRequestId || !city() || city().id !== c.id) return;
+      box.innerHTML = `<p class="empty">Riwayat 24 jam belum dapat ditampilkan: ${String(err.message || err)}. Garis historis tidak dibuat dari data contoh.</p>`;
+      return;
+    }
+  }
+  if (requestId !== chartRequestId || !city() || city().id !== c.id) return;
+
   const isI = metric === 'ispu';
-  $('#chartTitle').textContent = 'Prakiraan ' + (isI ? 'ISPU' : 'PM2.5');
+  $('#chartTitle').textContent = 'Observasi dan prakiraan ' + (isI ? 'ISPU' : 'PM2.5');
   $('#chartSub').textContent = isI
-    ? 'Indeks ISPU dikonversi dari PM2.5. Titik menunjukkan observasi terbaru dan horizon prediksi model.'
-    : 'Satuan µg/m³. Titik prediksi 6, 12, dan 24 jam berasal dari model; garis di antaranya interpolasi visual. Area bayangan hanya rentang indikatif, bukan confidence interval terukur.';
-  const box = $('#chart'), W = Math.max(300, box.clientWidth || 640), H = W < 480 ? 250 : 300,
-        m = {l:44,r:16,t:20,b:34}, {fv} = series(c);
-  const peak = toM(Math.max(c.now, ...c.f));
-  const ymax = isI ? Math.max(100, Math.ceil(peak*1.2/20)*20) : Math.max(20, Math.ceil(peak*1.2/10)*10);
-  const X = h => m.l + h/24*(W-m.l-m.r), Y = v => H-m.b - v/ymax*(H-m.t-m.b);
+    ? 'ISPU dikonversi dari PM2.5. Garis gelap = observasi 24 jam terakhir; garis putus-putus = prakiraan model.'
+    : 'Satuan µg/m³. Garis gelap = data observasi aktual 24 jam terakhir; garis putus-putus = prakiraan model.';
+  const W = Math.max(300, box.clientWidth || 640), H = W < 480 ? 250 : 300,
+        m = {l:44,r:16,t:20,b:34}, {fv,hist} = series(c, observations);
+  // Pita ketidakpastian hanya untuk periode prakiraan; nilainya ilustratif, bukan confidence interval model.
+  const rangeAt = h => { const v=fv(h), d=v*(.03+.17*h/24); return [Math.max(0,v-d),v+d]; };
+  const peak = toM(Math.max(...observations.map(o=>Number(o.pm25)), ...c.f, c.now)*1.2);
+  const ymax = isI ? Math.max(100,Math.ceil(peak*1.1/20)*20) : Math.max(60,Math.ceil(peak*1.1/10)*10);
+  const X = k => m.l + (k+24)/48*(W-m.l-m.r), Y = v => H-m.b-v/ymax*(H-m.t-m.b);
   const edges = isI ? [0,50,100,200,300,Infinity] : [0,...CAT.slice(0,4).map(k=>k.max),Infinity];
-  let svgText = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" tabindex="0" role="group" aria-label="Grafik prakiraan ${isI?'ISPU':'PM2.5'} ${c.name} dari sekarang hingga 24 jam ke depan. Gunakan tombol panah untuk membaca nilai."`;
-  svgText += `>`;
-  CAT.forEach((k,i) => { const lo=edges[i], hi=Math.min(edges[i+1],ymax); if(lo>=ymax)return;
-    svgText += `<rect x="${m.l}" y="${Y(hi)}" width="${W-m.l-m.r}" height="${Y(lo)-Y(hi)}" fill="var(${k.v})" fill-opacity=".13"/>`; });
+  let svgText = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" tabindex="0" role="group" aria-label="Grafik ${isI?'ISPU':'PM2.5'} ${c.name}: observasi 24 jam terakhir dan prakiraan 24 jam ke depan. Gunakan tombol panah untuk membaca nilai.">`;
+  CAT.forEach((k,i)=>{const lo=edges[i],hi=Math.min(edges[i+1],ymax);if(lo>=ymax)return;
+    svgText+=`<rect x="${m.l}" y="${Y(hi)}" width="${W-m.l-m.r}" height="${Y(lo)-Y(hi)}" fill="var(${k.v})" fill-opacity=".16"/>`;});
   for(let i=0;i<=4;i++){const v=ymax*i/4;svgText+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#fff" stroke-opacity=".9"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${Math.round(v)}</text>`;}
-  [[0,'Sekarang'],[6,'+6 j'],[12,'+12 j'],[24,'+24 j']].forEach(([h,t])=>svgText+=`<text x="${X(h)}" y="${H-10}" text-anchor="${h===24?'end':h===0?'start':'middle'}" font-size="12" fill="var(--mut)">${t}</text>`);
-  // Rentang visual indikatif di sekitar prakiraan. Bukan interval statistik dari model.
-  const band = h => {
-    const center = toM(fv(h));
-    const spread = Math.max(isI ? 4 : 1.5, center * 0.12);
-    return {lo: Math.max(0, center - spread), hi: Math.min(ymax, center + spread)};
-  };
-  const upper = Array.from({length:25},(_,h)=>`${X(h)},${Y(band(h).hi)}`).join(' ');
-  const lower = Array.from({length:25},(_,h)=>`${X(24-h)},${Y(band(24-h).lo)}`).join(' ');
-  svgText += `<polygon points="${upper} ${lower}" fill="var(--brand)" fill-opacity=".16" stroke="none"/>`;
-  svgText += `<polyline fill="none" stroke="var(--brand)" stroke-width="2.8" stroke-dasharray="7 5" stroke-linejoin="round" points="${Array.from({length:25},(_,h)=>`${X(h)},${Y(toM(fv(h)))}`).join(' ')}"/>`;
-  [[0,c.now],[6,c.f[0]],[12,c.f[1]],[24,c.f[2]]].forEach(([h,v])=>{
-    const label=h===0?'Sekarang':`+${h} jam`, ty=Math.max(m.t+12,Y(toM(v))-12);
-    svgText+=`<circle cx="${X(h)}" cy="${Y(toM(v))}" r="5" fill="var(--brand)" stroke="#fff" stroke-width="2"/><text x="${X(h)}" y="${ty}" text-anchor="${h===24?'end':h===0?'start':'middle'}" font-size="12" font-weight="700" fill="var(--ink)" ${HALO}>${fM(v)}</text>`;
-  });
-  svgText += `<g id="chartCursor" visibility="hidden" pointer-events="none"><line id="chartCursorLine" y1="${m.t}" y2="${H-m.b}" stroke="var(--ink)" stroke-dasharray="3 4"/><circle id="chartCursorDot" r="6" stroke="#fff" stroke-width="2"/></g>`;
+  [[-24,'-24 j'],[-12,'-12 j'],[0,'Sekarang'],[12,'+12 j'],[24,'+24 j']].forEach(([h,t])=>svgText+=`<text x="${X(h)}" y="${H-10}" text-anchor="${h===24?'end':h===-24?'start':'middle'}" font-size="12" fill="var(--mut)">${t}</text>`);
+  svgText+=`<line x1="${X(0)}" x2="${X(0)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--mut)" stroke-dasharray="3 4"/>`;
+  const upper=[],lower=[];
+  for(let h=0;h<=24;h++){const [a,b]=rangeAt(h);upper.push(`${X(h)},${Y(toM(b))}`);lower.unshift(`${X(h)},${Y(toM(a))}`);}
+  svgText+=`<polygon points="${upper.concat(lower).join(' ')}" fill="var(--brand)" fill-opacity=".20"/>`;
+  svgText+=`<polyline fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round" points="${observations.map((o,i)=>`${X(-24+i/Math.max(1,observations.length-1)*24)},${Y(toM(Number(o.pm25)))}`).join(' ')}"/>`;
+  svgText+=`<polyline fill="none" stroke="var(--brand)" stroke-width="2.6" stroke-dasharray="7 5" points="${Array.from({length:25},(_,h)=>`${X(h)},${Y(toM(fv(h)))}`).join(' ')}"/>`;
+  [6,12,24].forEach(h=>{const v=fv(h),ty=Math.max(m.t+12,Y(toM(v))-12);
+    svgText+=`<circle cx="${X(h)}" cy="${Y(toM(v))}" r="5" fill="var(--brand)" stroke="#fff" stroke-width="2"/><text x="${X(h)}" y="${ty}" text-anchor="${h===24?'end':'middle'}" font-size="13" font-weight="700" fill="var(--ink)" ${HALO}>${fM(v)}</text>`;});
+  svgText+=`<g id="chartCursor" visibility="hidden" pointer-events="none"><line id="chartCursorLine" y1="${m.t}" y2="${H-m.b}" stroke="var(--ink)" stroke-dasharray="3 4"/><circle id="chartCursorDot" r="6" stroke="#fff" stroke-width="2"/></g>`;
   box.innerHTML=svgText+'</svg><div class="tip" id="tip" hidden></div><div class="sr" id="chartLive" aria-live="polite"></div>';
-  const svg=box.querySelector('svg'), g=svg.querySelector('#chartCursor'), line=svg.querySelector('#chartCursorLine'), dot=svg.querySelector('#chartCursorDot'), tip=box.querySelector('#tip'), live=box.querySelector('#chartLive');
-  const marks=[0,6,12,24]; let current=0;
+  const svg=box.querySelector('svg'),g=svg.querySelector('#chartCursor'),line=svg.querySelector('#chartCursorLine'),dot=svg.querySelector('#chartCursorDot'),tip=box.querySelector('#tip'),live=box.querySelector('#chartLive');
+  const [zone,zl]=tzOf(c),unit=isI?'ISPU':'µg/m³';
+  const clock=k=>new Date(Date.now()+k*36e5).toLocaleTimeString('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const marks=[-24,-18,-12,-6,0,6,12,18,24];let current=0;
   function hide(){g.setAttribute('visibility','hidden');tip.hidden=true;}
-  function show(h,speak=false){
-    h=marks.reduce((a,b)=>Math.abs(b-h)<Math.abs(a-h)?b:a,marks[0]); current=h;
-    const v=h===0?c.now:c.f[marks.indexOf(h)-1], i=catIdx(v), px=X(h), py=Y(toM(v));
+  function show(k,speak=false){
+    k=marks.reduce((a,b)=>Math.abs(b-k)<Math.abs(a-k)?b:a,marks[0]);current=k;
+    const forecast=k>0;
+    let v;
+    if(forecast)v=fv(k);
+    else {const pos=Math.max(0,Math.min(observations.length-1,(k+24)/24*(observations.length-1)));const lo=Math.floor(pos),hi=Math.min(observations.length-1,lo+1),t=pos-lo;v=Number(observations[lo].pm25)*(1-t)+Number(observations[hi].pm25)*t;}
+    const i=catIdx(v),px=X(k),py=Y(toM(v));
     g.setAttribute('visibility','visible');line.setAttribute('x1',px);line.setAttribute('x2',px);dot.setAttribute('cx',px);dot.setAttribute('cy',py);dot.style.fill=col(i);
-    const label=h===0?'Observasi terbaru':`Prediksi +${h} jam`;
-    tip.innerHTML=`<div class="tw">${label}</div><div class="tm"><b>${fmt(v)}</b> µg/m³ PM2.5</div><div class="tc"><span class="dot" style="--c:${col(i)}"></span>ISPU ≈ ${ispu(v)} · ${CAT[i].k}</div>`;
+    const [a,b]=forecast?rangeAt(k):[v,v];
+    const when=k===0?'Observasi terbaru':`${k<0?'−':'+'}${Math.abs(k)} jam · ~${clock(k)} ${zl}`;
+    tip.innerHTML=`<div class="tw">${when}</div><div class="tm"><b>${fmt(v)}</b> µg/m³ PM2.5</div><div class="tc"><span class="dot" style="--c:${col(i)}"></span>ISPU ≈ ${ispu(v)} · ${CAT[i].k}</div><div class="tr">${forecast?`Rentang indikatif ${fmt(a)}–${fmt(b)} ${unit}`:'Data observasi dari database'}</div>`;
     tip.hidden=false;const tw=tip.offsetWidth,th=tip.offsetHeight;let left=px+14;if(left+tw>W-4)left=px-14-tw;
     tip.style.left=Math.max(4,left)+'px';tip.style.top=Math.max(4,py<H/2?H-m.b-th-8:m.t+4)+'px';
-    if(speak)live.textContent=`${label}: PM2.5 ${fmt(v)} mikrogram per meter kubik, ISPU sekitar ${ispu(v)}, ${CAT[i].k}.`;
+    if(speak)live.textContent=`${when}: PM2.5 ${fmt(v)}, ISPU ${ispu(v)}, ${CAT[i].k}.`;
   }
-  const nearest=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*(W/r.width);return Math.max(0,Math.min(24,Math.round((px-m.l)/(W-m.l-m.r)*24)));};
+  const nearest=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*(W/r.width);return Math.max(-24,Math.min(24,Math.round((px-m.l)/(W-m.l-m.r)*48-24)));};
   svg.addEventListener('pointerdown',e=>show(nearest(e)));
   svg.addEventListener('pointermove',e=>show(nearest(e)));
   svg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hide();});
   svg.addEventListener('focus',()=>show(current,true));svg.addEventListener('blur',hide);
-  svg.addEventListener('keydown',e=>{const idx=marks.indexOf(current),step={ArrowLeft:-1,ArrowRight:1,PageDown:-1,PageUp:1}[e.key];if(step){e.preventDefault();show(marks[Math.max(0,Math.min(3,idx+step))],true);}else if(e.key==='Home'){e.preventDefault();show(0,true);}else if(e.key==='End'){e.preventDefault();show(24,true);}else if(e.key==='Escape')hide();});
+  svg.addEventListener('keydown',e=>{const step={ArrowLeft:-6,ArrowRight:6,PageDown:-12,PageUp:12}[e.key];if(step){e.preventDefault();show(current+step,true);}else if(e.key==='Home'){e.preventDefault();show(-24,true);}else if(e.key==='End'){e.preventDefault();show(24,true);}else if(e.key==='Escape')hide();});
   chartHide=hide;
 }
 document.addEventListener('pointerdown', e => { if (!$('#chart').contains(e.target)) chartHide(); });
