@@ -41,14 +41,55 @@ def get_json(url: str, params: dict[str, Any]) -> dict[str, Any]:
 
 
 def post_batch(path: str, key: str, items: list[dict[str, Any]]) -> int:
+    """Upload small idempotent batches; retry transient network/server failures."""
     if not items:
         return 0
-    response = requests.post(
-        f"{API_BASE}/ingest/{path}", json={"observations": items},
-        headers={"X-Ingest-Key": key}, timeout=90,
-    )
-    response.raise_for_status()
-    return int(response.json().get("records", 0))
+
+    batch_size = 25
+    total_stored = 0
+    url = f"{API_BASE}/ingest/{path}"
+    headers = {"X-Ingest-Key": key}
+
+    for start in range(0, len(items), batch_size):
+        batch = items[start:start + batch_size]
+        last_error = None
+
+        for attempt in range(1, 4):
+            try:
+                response = requests.post(
+                    url,
+                    json={"observations": batch},
+                    headers=headers,
+                    timeout=(15, 120),
+                )
+                response.raise_for_status()
+                total_stored += int(response.json().get("records", 0))
+                print(
+                    f"Upload {path}: batch {start // batch_size + 1}/"
+                    f"{(len(items) + batch_size - 1) // batch_size} "
+                    f"({len(batch)} records) berhasil."
+                )
+                last_error = None
+                break
+            except (requests.RequestException, ValueError) as exc:
+                last_error = exc
+                if attempt < 3:
+                    wait_seconds = attempt * 5
+                    print(
+                        f"PERINGATAN: upload {path} batch "
+                        f"{start // batch_size + 1} gagal (percobaan {attempt}/3): "
+                        f"{exc}. Coba lagi dalam {wait_seconds} detik.",
+                        file=sys.stderr,
+                    )
+                    time.sleep(wait_seconds)
+
+        if last_error is not None:
+            raise RuntimeError(
+                f"Gagal mengirim {path} batch {start // batch_size + 1} "
+                f"setelah 3 percobaan: {last_error}"
+            ) from last_error
+
+    return total_stored
 
 
 def utc_timestamp(value: str) -> datetime:
@@ -159,8 +200,13 @@ def main() -> int:
     print("Provenance PM2.5  : Open-Meteo Air Quality / CAMS (estimasi model, bukan ground truth)")
     print("Data masa depan   : tidak disimpan ke tabel observasi")
     if failures:
+        print("PERINGATAN: sebagian kota gagal diambil; data kota lain tetap berhasil diproses.")
         for name, error in failures:
             print(f"- {name}: {error}")
+        # Partial source outages should not block prediction generation for
+        # cities whose observations were collected successfully.
+    if not all_air:
+        print("ERROR: tidak ada observasi PM2.5 yang berhasil dikumpulkan.", file=sys.stderr)
         return 1
     return 0
 
