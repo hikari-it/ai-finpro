@@ -1,5 +1,6 @@
 from datetime import datetime, timezone, timedelta
 from typing import Optional
+from .ai_service import ask_gemini
 import json
 import logging
 import os
@@ -334,6 +335,127 @@ def ispu(v):
         if v <= b: return round(x+(y-x)*(v-a)/(b-a))
     return 500
 
+def get_city_air_quality(db: Session, city_name: str):
+    """Mengambil data kota sekaligus memvalidasi kesegaran observasi dan prediksi."""
+
+    now = datetime.now(timezone.utc)
+
+    city = db.execute(
+        text("""
+            SELECT id, code, name
+            FROM cities
+            WHERE is_active = TRUE
+              AND (
+                LOWER(name) = LOWER(:city)
+                OR LOWER(code) = LOWER(:city)
+              )
+            LIMIT 1
+        """),
+        {"city": city_name.strip()}
+    ).mappings().first()
+
+    if city is None:
+        return {
+            "status": "not_found",
+            "message": f"Kota {city_name} tidak ditemukan."
+        }
+
+    # Ambil observasi PM2.5 terbaru
+    observation = db.execute(
+        text("""
+            SELECT observed_at, pm25
+            FROM air_quality_observations
+            WHERE city_id = :city_id
+              AND pm25 IS NOT NULL
+            ORDER BY observed_at DESC
+            LIMIT 1
+        """),
+        {"city_id": city["id"]}
+    ).mappings().first()
+
+    observation_data = None
+
+    if observation:
+        observed_at = observation["observed_at"]
+
+        if observed_at.tzinfo is None:
+            observed_at = observed_at.replace(tzinfo=timezone.utc)
+
+        age_hours = max(
+            0,
+            (now - observed_at.astimezone(timezone.utc)).total_seconds() / 3600
+        )
+
+        observation_data = {
+            "pm25": float(observation["pm25"]),
+            "observed_at": observed_at.isoformat(),
+            "data_age_hours": round(age_hours, 2),
+            "is_stale": age_hours > 2,
+            "data_status": "fresh" if age_hours <= 2 else "stale"
+        }
+
+    # Ambil satu prediction run terbaru agar seluruh horizon konsisten
+    forecast_rows = db.execute(
+        text("""
+            WITH latest_run AS (
+                SELECT run_id, generated_at
+                FROM predictions
+                WHERE city_id = :city_id
+                ORDER BY generated_at DESC
+                LIMIT 1
+            )
+            SELECT
+                p.horizon_hours,
+                p.pm25_predicted,
+                p.target_at,
+                lr.generated_at
+            FROM predictions p
+            JOIN latest_run lr ON p.run_id = lr.run_id
+            WHERE p.city_id = :city_id
+            ORDER BY p.horizon_hours
+        """),
+        {"city_id": city["id"]}
+    ).mappings().all()
+
+    forecast_data = {}
+
+    for row in forecast_rows:
+        generated_at = row["generated_at"]
+
+        if generated_at.tzinfo is None:
+            generated_at = generated_at.replace(tzinfo=timezone.utc)
+
+        forecast_age = max(
+            0,
+            (now - generated_at.astimezone(timezone.utc)).total_seconds() / 3600
+        )
+
+        forecast_data[f"{row['horizon_hours']}h"] = {
+            "pm25": float(row["pm25_predicted"]),
+            "target_at": row["target_at"].isoformat(),
+            "generated_at": generated_at.isoformat(),
+            "data_age_hours": round(forecast_age, 2),
+            "is_stale": forecast_age > 2
+        }
+
+    # Status keseluruhan data observasi
+    if observation_data is None:
+        data_status = "unavailable"
+    elif observation_data["is_stale"]:
+        data_status = "stale"
+    else:
+        data_status = "fresh"
+
+    return {
+        "status": "success",
+        "city": city["name"],
+        "city_code": city["code"],
+        "data_status": data_status,
+        "observation": observation_data,
+        "forecast": forecast_data
+    }
+
+
 @app.post(f"{settings.api_v1_prefix}/admin/predictions/run")
 def run_model_predictions(x_ingest_key: str = Header(default=""), db: Session = Depends(get_db)):
     """Generate one batch of 6h/12h/24h predictions for all eligible cities."""
@@ -477,22 +599,77 @@ def health_recommendation(p: HealthRequest, db: Session=Depends(get_db)):
     db.commit()
     return {"text":answer,"disclaimer":"Panduan umum, bukan diagnosis atau pengganti saran dokter."}
 
+
 @app.post(f"{settings.api_v1_prefix}/chat")
-def chat(p: ChatRequest, db: Session=Depends(get_db)):
-    q=p.message.lower(); c=p.context or {}; city=c.get("city","kota pilihan")
-    pm=float(c.get("pm25_now") or 0); level=category(pm)
-    if any(w in q for w in ["ispu","kategori","arti"]):
-        a="ISPU adalah indeks untuk mengomunikasikan kualitas udara. Kategori pada UdaraKita dihitung dari konsentrasi PM2.5."
-    elif any(w in q for w in ["masker","sesak","napas"]):
-        a=f"Di {city}, PM2.5 pada konteks saat ini {pm:.1f} µg/m³ ({level}). Kurangi paparan saat polusi meningkat; bila harus keluar, pertimbangkan respirator partikulat yang pas."
-    elif any(w in q for w in ["olahraga","lari","jogging"]):
-        a=f"Di {city}, PM2.5 {pm:.1f} µg/m³ ({level}). Sesuaikan aktivitas dengan kondisi aktual; kurangi atau pindahkan aktivitas berat ke dalam ruangan saat polusi meningkat."
-    else:
-        a=f"Konteks {city}: PM2.5 {pm:.1f} µg/m³ ({level}). Saya bisa membantu menjelaskan PM2.5, ISPU, masker, dan langkah mengurangi paparan."
-    db.execute(text("""INSERT INTO interaction_logs(interaction_type,user_message,assistant_message,context)
-      VALUES('chat',:q,:a,CAST(:c AS jsonb))"""),{"q":p.message,"a":a,"c":json.dumps(c)})
+def chat(p: ChatRequest, db: Session = Depends(get_db)):
+    c = p.context or {}
+
+    context_data = json.dumps(
+        c,
+        ensure_ascii=False,
+        default=str
+    )
+
+    prompt = f"""
+Kamu adalah UdaraKita AI, asisten cerdas untuk kualitas
+udara dan lingkungan di Indonesia.
+
+TUGAS:
+- Jawab pertanyaan pengguna secara natural dan fleksibel.
+- Gunakan Bahasa Indonesia yang mudah dipahami.
+- Pahami maksud pertanyaan, bukan hanya kata kuncinya.
+- Jelaskan PM2.5, ISPU, polusi, dan dampaknya.
+- Berikan saran praktis yang relevan.
+- Gunakan konteks yang tersedia jika relevan.
+
+ATURAN DATA:
+- Gunakan hanya angka yang tersedia dalam konteks.
+- Jangan mengarang hasil pengukuran atau prediksi.
+- Jika informasi tidak tersedia, katakan dengan jujur.
+- Jangan menganggap konteks kosong sebagai PM2.5 bernilai nol.
+- Bedakan data observasi dengan hasil prediksi.
+
+KONTEKS UDARAKITA:
+{context_data}
+
+PERTANYAAN PENGGUNA:
+{p.message}
+
+Berikan jawaban yang informatif, ramah, dan tidak bertele-tele.
+"""
+
+    # Meminta Gemini menghasilkan jawaban
+    a = ask_gemini(
+    prompt,
+    city_lookup=lambda city_name: get_city_air_quality(db, city_name)
+)
+
+    # Simpan percakapan ke database
+    db.execute(
+        text("""
+            INSERT INTO interaction_logs(
+                interaction_type,
+                user_message,
+                assistant_message,
+                context
+            )
+            VALUES(
+                'chat',
+                :q,
+                :a,
+                CAST(:c AS jsonb)
+            )
+        """),
+        {
+            "q": p.message,
+            "a": a,
+            "c": context_data
+        }
+    )
+
     db.commit()
-    return {"text":a}
+
+    return {"text": a}
 
 
 @app.post(f"{settings.api_v1_prefix}/ingest/observations")
