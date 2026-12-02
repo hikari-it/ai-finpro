@@ -1,8 +1,10 @@
-
 import os
+import time
+
 from dotenv import load_dotenv
 from google import genai
-import json
+from google.genai import types
+
 
 load_dotenv()
 
@@ -12,9 +14,16 @@ GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
 if not GEMINI_API_KEY:
     raise RuntimeError("GEMINI_API_KEY belum dikonfigurasi")
 
-client = genai.Client(api_key=GEMINI_API_KEY)
 
-
+client = genai.Client(
+    api_key=GEMINI_API_KEY,
+    http_options=types.HttpOptions(
+        timeout=12000,
+        retry_options=types.HttpRetryOptions(
+            attempts=1
+        )
+    )
+)
 
 SYSTEM_INSTRUCTION = """
 Kamu adalah UdaraKita AI, asisten cerdas untuk kualitas
@@ -55,8 +64,6 @@ Gunakan Bahasa Indonesia yang ramah, informatif,
 dan tidak bertele-tele.
 """
 
-
-# Deklarasi tool untuk Gemini
 CITY_AIR_QUALITY_TOOL = {
     "type": "function",
     "name": "get_city_air_quality",
@@ -69,66 +76,105 @@ CITY_AIR_QUALITY_TOOL = {
         "properties": {
             "city_name": {
                 "type": "string",
-                "description": "Nama kota di Indonesia, misalnya Malang atau Jakarta."
+                "description": (
+                    "Nama kota di Indonesia, misalnya Malang atau Jakarta."
+                )
             }
         },
         "required": ["city_name"]
     }
 }
 
-
 def ask_gemini(message: str, city_lookup) -> str:
 
-    interaction = client.interactions.create(
-        model=GEMINI_MODEL,
-        input=message,
-        system_instruction=SYSTEM_INSTRUCTION,
-        tools=[CITY_AIR_QUALITY_TOOL]
-    )
+    start_time = time.monotonic()
+    max_duration = 45
 
-    # Maksimal 3 putaran pemanggilan tool
-    for _ in range(3):
+    try:
 
-        function_calls = [
-            step for step in interaction.steps
-            if step.type == "function_call"
-        ]
-
-        if not function_calls:
-            break
-
-        function_results = []
-
-        for step in function_calls:
-
-            if step.name == "get_city_air_quality":
-                city_name = step.arguments.get("city_name", "")
-
-                try:
-                    result = city_lookup(city_name)
-                except Exception as exc:
-                    result = {
-                        "status": "error",
-                        "message": "Data kota gagal diambil."
-                    }
-
-                function_results.append({
-                    "type": "function_result",
-                    "name": step.name,
-                    "call_id": step.id,
-                    "result": result
-                })
-
-        if not function_results:
-            break
+        if time.monotonic() - start_time > max_duration:
+            raise TimeoutError("Batas waktu pemrosesan Gemini tercapai.")
 
         interaction = client.interactions.create(
             model=GEMINI_MODEL,
-            input=function_results,
-            tools=[CITY_AIR_QUALITY_TOOL],
-            previous_interaction_id=interaction.id
+            input=message,
+            system_instruction=SYSTEM_INSTRUCTION,
+            tools=[CITY_AIR_QUALITY_TOOL]
         )
 
-    return interaction.output_text or (
-        "Maaf, UdaraKita AI belum dapat memberikan jawaban."
-    )
+        for _ in range(3):
+
+            if time.monotonic() - start_time > max_duration:
+                raise TimeoutError("Batas waktu pemrosesan Gemini tercapai.")
+
+
+            function_calls = [
+                step for step in interaction.steps
+                if step.type == "function_call"
+            ]
+
+            if not function_calls:
+                break
+
+            function_results = []
+
+            for step in function_calls:
+
+                if step.name == "get_city_air_quality":
+
+                    city_name = step.arguments.get("city_name", "")
+
+                    try:
+                        result = city_lookup(city_name)
+
+                    except Exception as db_error:
+
+                        print(
+                            "Database lookup error:",
+                            type(db_error).__name__,
+                            str(db_error)
+                        )
+
+                        result = {
+                            "status": "error",
+                            "message": "Data kota gagal diambil."
+                        }
+
+                    function_results.append({
+                        "type": "function_result",
+                        "name": step.name,
+                        "call_id": step.id,
+                        "result": result
+                    })
+
+            if not function_results:
+                break
+
+
+            if time.monotonic() - start_time > max_duration:
+                raise TimeoutError("Batas waktu pemrosesan Gemini tercapai.")
+
+            interaction = client.interactions.create(
+                model=GEMINI_MODEL,
+                input=function_results,
+                tools=[CITY_AIR_QUALITY_TOOL],
+                previous_interaction_id=interaction.id
+            )
+
+
+        return interaction.output_text or (
+            "Maaf, UdaraKita AI belum dapat memberikan jawaban."
+        )
+
+    except Exception as exc:
+
+        print(
+            f"Gemini API error: {type(exc).__name__}: {exc}"
+        )
+
+        return (
+            "Maaf, layanan UdaraKita AI sedang mengalami gangguan "
+            "atau kapasitas permintaan sedang penuh. "
+            "Silakan coba kembali beberapa saat lagi. "
+            "Data kualitas udara tetap dapat dilihat melalui dashboard."
+        )
