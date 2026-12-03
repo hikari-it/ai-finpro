@@ -641,8 +641,11 @@ Berikan jawaban yang informatif, ramah, dan tidak bertele-tele.
     # Meminta Gemini menghasilkan jawaban
     a = ask_gemini(
     prompt,
-    city_lookup=lambda city_name: get_city_air_quality(db, city_name)
+    city_lookup=lambda city_name: get_city_air_quality(db, city_name),
+    fallback_message=p.message,
+    fallback_context=c
 )
+
 
     # Simpan percakapan ke database
     db.execute(
